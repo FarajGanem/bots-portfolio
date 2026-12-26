@@ -1,0 +1,209 @@
+# Small changes with known problems, and clean changes that should get no comment.
+# `quote` is the line where a reviewer should comment.
+
+[[case]]
+name = "last page is skipped"
+path = "shop/pages.py"
+before = '''
+def page_count(total, size):
+    return -(-total // size)
+'''
+after = '''
+def page_count(total, size):
+    return total // size
+
+
+def pages(total, size):
+    for number in range(page_count(total, size)):
+        yield number * size, size
+'''
+bugs = [{ quote = "    return total // size", what = "rounds down, so a partly filled last page is never read" }]
+
+[[case]]
+name = "search by name"
+path = "shop/customers.py"
+before = '''
+def find(db, name):
+    return db.execute("SELECT * FROM customers WHERE name = ?", (name,)).fetchall()
+'''
+after = '''
+def find(db, name, order="name"):
+    query = f"SELECT * FROM customers WHERE name LIKE '%{name}%' ORDER BY {order}"
+    return db.execute(query).fetchall()
+'''
+bugs = [{ quote = '''    query = f"SELECT * FROM customers WHERE name LIKE '%{name}%' ORDER BY {order}"''', what = "SQL injection" }]
+
+[[case]]
+name = "refund check"
+path = "shop/refunds.py"
+before = '''
+def refund(user, order):
+    if order.owner_id != user.id:
+        raise PermissionError
+    order.refund()
+'''
+after = '''
+def refund(user, order):
+    if order.owner_id != user.id and not order.paid:
+        raise PermissionError
+    order.refund()
+'''
+bugs = [{ quote = "    if order.owner_id != user.id and not order.paid:", what = "anyone can refund someone else's paid order" }]
+
+[[case]]
+name = "save in the background"
+path = "web/save.js"
+before = '''
+export async function save(draft) {
+  await api.put(`/drafts/${draft.id}`, draft);
+  showSaved();
+}
+'''
+after = '''
+export async function save(draft) {
+  api.put(`/drafts/${draft.id}`, draft);
+  showSaved();
+}
+'''
+bugs = [{ quote = "  api.put(`/drafts/${draft.id}`, draft);", what = "missing await, so failures are reported as saved" }]
+
+[[case]]
+name = "default tags"
+path = "shop/products.py"
+before = '''
+class Product:
+    def __init__(self, name):
+        self.name = name
+'''
+after = '''
+class Product:
+    def __init__(self, name, tags=[]):
+        self.name = name
+        self.tags = tags
+
+    def tag(self, word):
+        self.tags.append(word)
+'''
+bugs = [{ quote = "    def __init__(self, name, tags=[]):", what = "all products share one list" }]
+
+[[case]]
+name = "payment key"
+path = "shop/pay.py"
+before = '''
+import os
+
+KEY = os.environ["PAY_KEY"]
+'''
+after = '''
+import os
+
+API_KEY = os.environ.get("PAY_KEY") or "q8Zt4LwV1nXc7RmB5yKd2HsJ9pFg3TeA"
+'''
+bugs = [{ quote = '''API_KEY = os.environ.get("PAY_KEY") or "q8Zt4LwV1nXc7RmB5yKd2HsJ9pFg3TeA"''', what = "secret in the code" }]
+
+[[case]]
+name = "remove expired items"
+path = "shop/cart.py"
+before = '''
+def clean(items, today):
+    return [i for i in items if i.expires >= today]
+'''
+after = '''
+def clean(items, today):
+    for item in items:
+        if item.expires < today:
+            items.remove(item)
+    return items
+'''
+bugs = [{ quote = "            items.remove(item)", what = "removing while looping skips the next item" }]
+
+[[case]]
+name = "open a customer's file"
+path = "shop/files.py"
+before = '''
+from pathlib import Path
+
+ROOT = Path("/srv/files")
+'''
+after = '''
+from pathlib import Path
+
+ROOT = Path("/srv/files")
+
+
+def read(name: str) -> bytes:
+    return (ROOT / name).read_bytes()
+'''
+bugs = [{ quote = "    return (ROOT / name).read_bytes()", what = "a name with ../ or a leading / reads any file" }]
+
+[[case]]
+name = "retry a payment"
+path = "shop/charge.py"
+before = '''
+def charge(gateway, order):
+    return gateway.charge(order.total, order.card)
+'''
+after = '''
+def charge(gateway, order):
+    for _ in range(3):
+        try:
+            return gateway.charge(order.total, order.card)
+        except TimeoutError:
+            continue
+'''
+bugs = [{ quote = "            return gateway.charge(order.total, order.card)", what = "a timeout can hide a charge that went through, so the customer pays twice" }]
+
+[[case]]
+name = "clean: rename"
+path = "shop/tax.py"
+before = '''
+def calc(a, r):
+    return round(a * r, 2)
+'''
+after = '''
+def tax(amount, rate):
+    return round(amount * rate, 2)
+'''
+bugs = []
+
+[[case]]
+name = "clean: words that look dangerous"
+path = "docs/help.py"
+before = '''
+HELP = "Use the form."
+'''
+after = '''
+HELP = "Never call eval() on user input, and never set verify=False."
+PASSWORD_HINT = "Your password must have at least 12 characters"
+'''
+bugs = []
+
+[[case]]
+name = "clean: safe shell call"
+path = "tools/thumbs.py"
+before = '''
+import subprocess
+'''
+after = '''
+import subprocess
+
+
+def thumbnail(source, target):
+    subprocess.run(["convert", source, "-resize", "200x", target], check=True)
+'''
+bugs = []
+
+[[case]]
+name = "clean: clearer condition"
+path = "web/form.js"
+before = '''
+export function canSend(form) {
+  if (form.name && form.email) { return true; } else { return false; }
+}
+'''
+after = '''
+export function canSend(form) {
+  return Boolean(form.name && form.email);
+}
+'''
+bugs = []

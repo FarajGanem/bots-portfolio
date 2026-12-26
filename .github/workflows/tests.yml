@@ -15,7 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bot: [support-bot, invoice-bot, lead-bot, meeting-bot, booking-bot, control-center]
+        bot:
+          - control-center
+          - support-bot
+          - invoice-bot
+          - lead-bot
+          - meeting-bot
+          - booking-bot
+          - review-bot
         python: ["3.11", "3.13"]
     defaults:
       run:
