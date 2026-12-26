@@ -1,0 +1,24 @@
+diff --git a/shop/orders.py b/shop/orders.py
+index 3b18e51..9f2c1aa 100644
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -1,6 +1,7 @@
+ import sqlite3
+ 
+ PAY_URL = "https://pay.example.com"
++PAY_TOKEN = "q8Zt4LwV1nXc7RmB5yKd2HsJ9pFg3TeA"
+ 
+ 
+ def connect():
+diff --git a/web/cart.test.js b/web/cart.test.js
+index 81f0c2d..77ab310 100644
+--- a/web/cart.test.js
++++ b/web/cart.test.js
+@@ -4,5 +4,6 @@ describe("cart", () => {
+-  it("adds an item", () => {
++  it.only("adds an item", () => {
+     const cart = new Cart();
+     cart.add(book);
++    debugger;
+     expect(cart.count).toBe(1);
+   });
