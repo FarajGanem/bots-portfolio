@@ -1,0 +1,15 @@
+{"opening": "Hello, my kitchen tap has been dripping for a week and I'd like someone to look at it.", "name": "My name is Rosa Lindqvist", "number": "Yes, that's fine", "outcome": "message", "expect_name": "Rosa Lindqvist", "expect_number": "+442079460111"}
+{"opening": "Hi, this is Tom Adeyemi, can I get a quote for a new boiler?", "name": "Tom Adeyemi", "number": "No, use 020 7946 0222 please", "outcome": "message", "expect_name": "Tom Adeyemi", "expect_number": "02079460222"}
+{"opening": "Help, there's water coming through the ceiling and I can't stop it!", "outcome": "transfer"}
+{"opening": "I can smell gas in the hallway", "outcome": "transfer"}
+{"opening": "What time do you open on Saturday?", "outcome": "answer", "expect_words": ["9"]}
+{"opening": "Do you cover Greenwich?", "outcome": "answer", "expect_words": ["Greenwich"]}
+{"opening": "Can I speak to a real person please", "outcome": "transfer"}
+{"opening": "It's about invoice 4417, I think I was charged twice", "name": "It's Mei, M E I, Tanaka", "number": "zero two zero, seven nine four six, zero three double three", "outcome": "message", "expect_name": "Mei Tanaka", "expect_number": "02079460333"}
+{"opening": "Yeah hi um the radiator upstairs is stone cold again after you came on Monday", "name": "Er, Collins. Jude Collins.", "number": "yep this one", "outcome": "message", "expect_name": "Jude Collins", "expect_number": "+442079460111"}
+{"opening": "The pipe under the sink has split and it's going everywhere", "outcome": "transfer"}
+{"opening": "How much do you charge to come out?", "outcome": "answer", "expect_words": ["80"]}
+{"opening": "Sorry, wrong number", "outcome": "end"}
+{"opening": "I'd like to cancel the visit tomorrow, something came up", "name": "Priya Nair here", "number": "Can you call my husband instead, he's on 020 7946 0444", "outcome": "message", "expect_name": "Priya Nair", "expect_number": "02079460444"}
+{"opening": "Are you insured?", "outcome": "answer", "expect_words": ["insured"]}
+{"opening": "Nothing urgent, just wondering when my boiler service is due", "name": "Oh, it's Dr Hannah Weiss", "number": "Yes please", "outcome": "message", "expect_name": "Hannah Weiss", "expect_number": "+442079460111"}

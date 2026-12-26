@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages · {{ settings.name }}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef1f4; color: #1b2733; font: 15px/1.45 system-ui, "DejaVu Sans", sans-serif; }
+  header { background: #22384d; color: #fff; padding: 14px 24px; font-weight: 600; }
+  main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+  h2 { font-size: 17px; margin: 24px 0 10px; }
+  .card { background: #fff; border: 1px solid #d6dde3; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; display: flex; gap: 16px; align-items: center; }
+  .card > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .done { opacity: .6; } .muted { color: #5b6975; font-size: 13px; }
+  .tag { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 13px; font-weight: 600; margin-left: 6px; }
+  .urgent { background: #fbdcd5; color: #8c2412; } .open { background: #fff0c7; color: #6b4e00; }
+  a { color: #1a5f99; } button { background: #1a5f99; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; cursor: pointer; white-space: nowrap; }
+  details { background: #fff; border: 1px solid #d6dde3; border-radius: 10px; padding: 10px 18px; margin-bottom: 8px; }
+  summary { cursor: pointer; } .turn { margin: 8px 0; overflow-wrap: anywhere; } .turn b { display: inline-block; min-width: 80px; }
+</style>
+</head>
+<body>
+<header>{{ settings.name }} · Phone messages</header>
+<main>
+<h2>Messages</h2>
+{% for m in messages %}
+<div class="card {% if m.done %}done{% endif %}">
+  <div>
+    <b>{{ m.name }}</b> {% if m.number %}<a href="tel:{{ m.number }}">{{ m.number }}</a>{% else %}<span class="muted">no number</span>{% endif %}
+    {% if m.urgent %}<span class="tag urgent">Urgent</span>{% endif %}
+    {% if not m.confirmed %}<span class="tag open">Not confirmed</span>{% endif %}
+    <div>{{ m.reason }}</div>
+    <div class="muted">{{ local(m.created) }}{% if m.done %} · called back {{ local(m.done) }}{% endif %}</div>
+  </div>
+  {% if not m.done %}
+  <form method="post" action="/done"><button name="number" value="{{ m.id }}">Called back</button></form>
+  {% endif %}
+</div>
+{% else %}
+<div class="card"><div>No messages yet. They appear here after a call.</div></div>
+{% endfor %}
+<h2>Latest calls</h2>
+{% for c in calls %}
+<details>
+  <summary>{{ local(c.started) }} · {{ c.caller or "hidden number" }} · <span class="muted">{{ c.outcome or "in progress" }}</span></summary>
+  {% for who, text in c.transcript %}
+  <div class="turn"><b>{{ "Caller" if who == "caller" else "Assistant" }}</b> {{ text }}</div>
+  {% endfor %}
+</details>
+{% else %}
+<div class="card"><div>No calls yet.</div></div>
+{% endfor %}
+</main>
+</body>
+</html>

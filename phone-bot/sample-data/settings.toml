@@ -1,0 +1,46 @@
+# A fictional plumbing company. Copy this file and change it to match your business.
+name = "Brightwater Plumbing"
+language = "en-GB"
+timezone = "Europe/London"
+greeting = "Hello, this is the automated assistant of Brightwater Plumbing. I can answer questions, take a message, or connect you if it is urgent. How can I help?"
+callback = "A colleague will call you back within one working day."
+
+# The only facts the assistant may tell callers.
+facts = """
+Open Monday to Friday from 8 to 18, and Saturday from 9 to 13. Closed on Sunday.
+We work in Greenwich, Lewisham and Southwark.
+A visit costs 80 pounds and includes the first 30 minutes. After that, 45 pounds per half hour.
+We repair and install boilers, radiators, taps, toilets and pipes. We do not do electrical work.
+We are fully insured, and all repairs have a guarantee of 12 months.
+"""
+
+# A call with one of these goes to the person on call at once. No AI is involved.
+[urgent]
+words = [
+    "burst", "flood", "flooding", "flooded", "water everywhere", "through the ceiling",
+    "emergency", "can't stop the water", "won't stop",
+]
+
+[danger]
+words = ["smell gas", "gas leak", "smell of gas", "smells of gas", "carbon monoxide"]
+say = "This can be dangerous. Do not use any switches or flames. Leave the building now and call the gas emergency service from outside."
+
+[limits]
+minutes = 6              # longest call
+calls_at_once = 5
+calls_per_number = 10    # per day, against abuse
+silence_seconds = 10     # then the assistant asks if the caller is still there
+keep_days = 30           # transcripts and finished messages are deleted after this
+
+# Answers for the offline mode, which does not read the facts above.
+[[answers]]
+words = ["open", "opening hours", "closed", "saturday", "sunday"]
+say = "We are open Monday to Friday from 8 to 18, and Saturday from 9 to 13."
+
+[[answers]]
+words = ["how much", "cost", "costs", "price", "charge", "charges"]
+say = "A visit costs 80 pounds and includes the first 30 minutes. After that it is 45 pounds per half hour."
+
+[[answers]]
+words = ["area", "do you cover", "which areas", "come to"]
+say = "We work in Greenwich, Lewisham and Southwark."
