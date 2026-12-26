@@ -70,5 +70,9 @@ class Ledger:
         rows = self._db.execute("SELECT file, digest, content FROM invoices ORDER BY id")
         return [Record(f, d, Invoice.model_validate_json(c)) for f, d, c in rows]
 
+    def read_at(self) -> dict[str, str]:
+        """When each file was read, in UTC."""
+        return dict(self._db.execute("SELECT file, read_at FROM invoices"))
+
     def close(self) -> None:
         self._db.close()

@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f4; color: #1b2733; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+a { color: #1a5f99; }
+header { background: #22384d; color: #fff; }
+header .inner { max-width: 1120px; margin: auto; padding: 12px 20px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+header a { color: #c9d8e6; text-decoration: none; }
+header a:hover, header a[aria-current] { color: #fff; }
+header a[aria-current] { box-shadow: 0 2px 0 #7fb4e0; }
+header .name { color: #fff; font-weight: 650; font-size: 17px; }
+header form { margin-left: auto; }
+main { max-width: 1120px; margin: 22px auto 60px; padding: 0 20px; }
+h1 { font-size: 23px; margin: 0; } h2 { font-size: 17px; margin: 28px 0 10px; } h3 { font-size: 15px; margin: 0 0 4px; }
+.card { background: #fff; border: 1px solid #d6dde3; border-radius: 10px; padding: 16px 18px; }
+main > .card + .card, main > .card + [data-live].card { margin-top: 12px; }
+.muted { color: #5b6975; font-size: 13.5px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.push { margin-left: auto; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile b { display: block; font-size: 25px; font-weight: 620; line-height: 1.25; }
+.bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.bots .card { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.bots h3 { font-size: 16px; margin: 0; } .bots p { margin: 0; }
+.bots .row:last-child { margin-top: auto; gap: 8px; }
+.counts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+.counts div { display: flex; gap: 6px; align-items: baseline; }
+.counts dt { color: #5b6975; font-size: 13.5px; order: 2; } .counts dd { margin: 0; font-weight: 620; }
+.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.good { background: #d9f0df; color: #1c6434; } .wait { background: #fff0c7; color: #6b4e00; }
+.bad { background: #fbdcd5; color: #8c2412; } .off { background: #e7eaed; color: #4a5560; }
+.ready { background: #dde8f3; color: #274a6d; }
+.badge.off::before, .badge.ready::before { background: none; border: 2px solid currentColor; }
+.message { border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+.queue { padding: 0; }
+.item { padding: 12px 18px; display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid #e6ebef; }
+.item:first-child { border: 0; }
+.item .what { flex: 1; min-width: 0; } .item p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.item .who { width: 104px; flex: none; }
+.item form, .row form { margin: 0; } .item .do { display: flex; gap: 8px; align-items: center; }
+button, .button { background: #1a5f99; color: #fff; border: 1px solid #1a5f99; border-radius: 8px; padding: 6px 13px; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; white-space: nowrap; display: inline-block; }
+button:hover, .button:hover { background: #154d7d; }
+button.quiet, .button.quiet { background: #fff; color: #1a5f99; border-color: #b9c4cd; }
+button.quiet:hover, .button.quiet:hover { background: #f1f6fa; }
+button.stop { background: transparent; border-color: #8fa4b8; color: #fff; } button.stop:hover { background: #8c2412; border-color: #8c2412; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid #4a90c9; outline-offset: 2px; }
+label { display: block; font-weight: 600; font-size: 14px; } .field { margin: 12px 0; max-width: 620px; }
+input[type=text], input[type=password], input[type=number], input[type=file], select { width: 100%; font: inherit; padding: 7px 10px; border: 1px solid #b9c4cd; border-radius: 8px; background: #fff; margin-top: 3px; }
+input[type=number] { width: 110px; } td input[type=number] { margin: 0; }
+label.check { font-weight: 400; display: flex; gap: 7px; align-items: center; font-size: 13.5px; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 13px; color: #5b6975; font-weight: 600; padding: 6px 10px; }
+td { border-top: 1px solid #e6ebef; padding: 8px 10px; vertical-align: middle; } .number { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+pre { background: #17222d; color: #dfe8f0; border-radius: 8px; padding: 14px 16px; margin: 0; overflow: auto; max-height: 460px; font: 13px/1.55 ui-monospace, Consolas, "DejaVu Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+details > summary { cursor: pointer; font-weight: 600; } details[open] > summary { margin-bottom: 8px; }
+.chart { display: flex; gap: 2px; height: 150px; border-bottom: 1px solid #b9c4cd; }
+.day { flex: 1; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+.day svg { width: 60%; max-width: 34px; height: 100%; display: block; } .day rect { fill: #1a5f99; }
+.day:hover, .day:focus { background: #f1f6fa; }
+.day span { display: none; position: absolute; top: 4px; background: #1b2733; color: #fff; border-radius: 6px; padding: 3px 8px; font-size: 13px; white-space: nowrap; z-index: 1; }
+.day:hover span, .day:focus span { display: block; }
+.day:last-child span { right: 0; } .day:first-child span { left: 0; }
+.axis { display: flex; justify-content: space-between; margin-top: 4px; }
+.meter { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 4px; background: #dde5ec; overflow: hidden; display: block; margin-top: 8px; }
+.meter::-webkit-progress-bar { background: #dde5ec; } .meter::-webkit-progress-value { background: #1a5f99; } .meter::-moz-progress-bar { background: #1a5f99; }
+.lost { display: none; background: #fbdcd5; color: #8c2412; text-align: center; padding: 8px; } .offline .lost { display: block; }
+@media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } .item { flex-wrap: wrap; } .item .who { width: 100%; } .item .what { flex-basis: 100%; } header form { margin: 0; } }
+.downloads { margin-top: 12px; } .tiles + .message { margin: 12px 0 0; } .message + .message { margin-top: 8px; } #queue + form { margin-top: 10px; }

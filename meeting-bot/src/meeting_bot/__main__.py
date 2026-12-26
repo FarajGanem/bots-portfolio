@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import logging
 import os
 import re
@@ -14,6 +15,7 @@ from .config import load_env_file
 from .engines import ClaudeEngine, Engine, EngineError, OfflineEngine
 from .evaluate import evaluate
 from .output import save
+from .status import summary
 from .transcript import TranscriptError, load
 
 
@@ -57,6 +59,20 @@ def write(args) -> None:
     print("Saved: " + ", ".join(str(f) for f in files))
 
 
+def print_status(found: dict, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(found))
+        return
+    print(", ".join(f"{c['value']} {c['label']}" for c in found["counts"]))
+    for item in found["attention"]:
+        print(f"- {item['title']}\n  {item['detail']}")
+
+
+def status(args) -> None:
+    offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+    print_status(summary(args.output, "offline" if offline else "claude"), args.json)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="meeting-bot", description=__doc__)
     parser.add_argument("--offline", action="store_true", help="do not call the Claude API")
@@ -70,6 +86,10 @@ def main() -> None:
     test = commands.add_parser("eval", help="measure accuracy on a folder with expected.json")
     test.add_argument("folder", type=Path)
     test.set_defaults(run=lambda a: print(evaluate(make_engine(a.offline), a.folder)))
+    state = commands.add_parser("status", help="show tasks that need checking")
+    state.add_argument("--output", type=Path, default=Path("output"))
+    state.add_argument("--json", action="store_true", help="print it for the control center")
+    state.set_defaults(run=status)
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     load_env_file()

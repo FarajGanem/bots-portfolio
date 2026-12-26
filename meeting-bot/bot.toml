@@ -1,0 +1,43 @@
+# Connects this bot to the control center. See ../control-center/CONNECTING.md.
+contract = 1
+name = "meeting-bot"
+title = "Meeting bot"
+description = "Finds tasks, decisions and open questions in a meeting transcript."
+command = "meeting-bot"
+offline_flag = "--offline"
+demo = [
+  ["write", "sample-data/meetings/2026-12-01-launch-planning.vtt", "--output", "{output}"],
+  ["write", "sample-data/meetings/2026-12-02-weekly-operations.vtt", "--output", "{output}"],
+  ["write", "sample-data/meetings/2026-12-03-client-call.txt", "--output", "{output}"],
+]
+
+[[settings]]
+name = "MEETING_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[status]
+args = ["status", "--json", "--output", "{output}"]
+
+[[tasks]]
+id = "write"
+label = "Write the minutes of a meeting"
+help = "Makes minutes, a task list and a calendar file. They appear under Files."
+args = ["write", "{file}", ["--date", "{date}"], ["--title", "{title}"], "--output", "{output}"]
+
+[[tasks.inputs]]
+name = "file"
+label = "Transcript"
+type = "file"
+accept = ".vtt,.srt,.txt"
+
+[[tasks.inputs]]
+name = "date"
+label = "Date of the meeting"
+help = "YYYY-MM-DD. Not needed when the file name contains the date."
+required = false
+
+[[tasks.inputs]]
+name = "title"
+label = "Title"
+required = false
