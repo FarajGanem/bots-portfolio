@@ -1,0 +1,26 @@
+# Everything here describes a fictional shop. Replace it with your own business.
+name = "Harbor & Pine"
+description = "a fictional online shop for furniture and home goods"
+agent_hours = "Monday to Friday, 9:00-17:00"
+
+# A customer message that contains one of these phrases always goes to a person,
+# before any AI is involved. Matching ignores case and respects word boundaries.
+[handoff]
+asks_for_person = [
+  "human", "real person", "live agent", "representative", "speak to someone",
+  "talk to someone", "speak to a person", "talk to a person", "speak to an agent",
+  "talk to an agent", "customer service rep", "manager", "supervisor",
+]
+sensitive = [
+  "lawyer", "attorney", "legal action", "sue", "lawsuit", "chargeback", "fraud",
+  "stolen card", "unauthorized charge", "injured", "injury", "hurt", "bleeding",
+  "caught fire", "electric shock", "delete my data", "delete my account",
+]
+
+# Offline mode only: a word customers use = the word your documents use.
+[synonyms]
+broken = "damaged"
+clean = "care"
+sofa = "furniture"
+couch = "furniture"
+coupon = "discount"

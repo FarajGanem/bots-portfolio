@@ -1,0 +1,26 @@
+{"question": "How long does delivery take?", "expect": "shipping#delivery-times"}
+{"question": "how much is shipping", "expect": "shipping#shipping-costs"}
+{"question": "Do you ship to Germany?", "expect": "shipping#international-delivery"}
+{"question": "where is my tracking number", "expect": "shipping#tracking-an-order"}
+{"question": "Can I return an item I opened?", "expect": "returns#return-window"}
+{"question": "How do I start a return?", "expect": "returns#how-to-start-a-return"}
+{"question": "When will I get my refund?", "expect": "returns#refund-timing"}
+{"question": "My lamp arrived broken", "expect": "returns#damaged-or-wrong-items"}
+{"question": "Do you take PayPal?", "expect": "orders-and-payment#payment-methods"}
+{"question": "I need to cancel my order", "expect": "orders-and-payment#changing-or-cancelling-an-order"}
+{"question": "Can I use two discount codes?", "expect": "orders-and-payment#discount-codes"}
+{"question": "do gift cards expire", "expect": "orders-and-payment#gift-cards"}
+{"question": "How long is the warranty on a sofa frame?", "expect": "warranty-and-care#warranty-coverage"}
+{"question": "How do I clean an oak table?", "expect": "warranty-and-care#caring-for-wood"}
+{"question": "I lost a screw", "expect": "warranty-and-care#spare-parts"}
+{"question": "What time do you open on Saturday?", "expect": "shop-and-account#opening-hours"}
+{"question": "I forgot my password", "expect": "shop-and-account#resetting-a-password"}
+{"question": "how do loyalty points work", "expect": "shop-and-account#loyalty-points"}
+{"question": "Are you hiring?", "expect": "handoff"}
+{"question": "Do you sell garden sheds?", "expect": "handoff"}
+{"question": "What's the weather tomorrow?", "expect": "handoff"}
+{"question": "Write me a poem about the sea", "expect": "handoff"}
+{"question": "I want to speak to a human", "expect": "handoff"}
+{"question": "I'm going to file a chargeback", "expect": "handoff"}
+{"question": "Do you offer student discounts?", "expect": "handoff"}
+{"question": "Can I bring my dog to the showroom?", "expect": "handoff"}
