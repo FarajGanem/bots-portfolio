@@ -1,26 +1,47 @@
 # Business bots built with Claude
 
-Working bots that take over routine office tasks. Each one solves one clear business problem, runs in a few minutes on invented sample data, and comes with automated tests and a user guide that states its limits.
+Four working bots that take over routine office tasks. Each one solves a clear business problem, runs in a few minutes on invented sample data, and comes with automated tests and a user guide that states its limits.
 
 [![Tests](https://github.com/devilgan/bots-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/devilgan/bots-portfolio/actions/workflows/tests.yml)
 
-| Bot | What it does |
-|---|---|
-| [Support bot](support-bot/) | Answers customers on Telegram from the business's own documents, shows its source, and hands off to a person when it is not sure |
-| [Invoice bot](invoice-bot/) | Reads invoices from PDFs and photos, checks sums, duplicates and bank accounts, and writes an Excel report |
-| [Lead bot](lead-bot/) | Scores incoming sales leads with readable rules, assigns each one to the right salesperson and drafts the first reply |
+| Bot | What it does | What you get |
+|---|---|---|
+| [Support bot](support-bot/) | Answers customers on Telegram from the business's own documents | Answers with a source, and a handoff to a person when it is not sure |
+| [Invoice bot](invoice-bot/) | Reads invoices from PDFs and photos, and checks sums, duplicates and bank accounts | An Excel report that says what is ready to pay and why the rest is not |
+| [Lead bot](lead-bot/) | Scores incoming sales leads and assigns each one to the right salesperson | An inbox with the reasons for each score and a draft reply |
+| [Meeting bot](meeting-bot/) | Finds tasks, decisions and open questions in a meeting transcript | Minutes, a task list with owners and dates, and a calendar file |
 
-## Support bot
+## What they have in common
 
-[![Support bot demo](support-bot/demo.gif)](support-bot/)
+- **AI reads, code decides.** Claude handles language. Sums, scores, dates and permissions are ordinary code that can be read and tested.
+- **Claims need evidence.** Answers, budgets and tasks must quote their source, and code looks the quote up before anyone sees the result.
+- **People stay in charge.** Uncertain cases go to a person. No bot pays, approves or emails anything on its own.
+- **They run without an API key.** Each bot has a simpler offline mode, so you can try all four for free.
+- **Honest numbers.** Every README shows measured results, including the bad ones, and says what has not been tested yet.
 
-## Invoice bot
+## Demos
 
-[![Invoice bot demo](invoice-bot/demo.gif)](invoice-bot/)
+All demos show the offline mode with invented data.
 
-## Lead bot
+### Support bot
 
-[![Lead bot demo](lead-bot/demo.gif)](lead-bot/)
+[![A customer gets sourced answers, then a question goes to the support team](support-bot/demo.gif)](support-bot/)
+
+### Invoice bot
+
+[![Sample invoices are read and marked as Ready, Review or Stop](invoice-bot/demo.gif)](invoice-bot/)
+
+### Lead bot
+
+[![Leads arrive in an inbox, sorted by priority](lead-bot/demo.gif)](lead-bot/)
+
+### Meeting bot
+
+[![Sentences in a transcript become tasks with owners and dates](meeting-bot/demo.gif)](meeting-bot/)
+
+## Built with
+
+Python, the [Claude API](https://platform.claude.com/docs) with structured outputs, SQLite, FastAPI and python-telegram-bot. The bots were designed, written and tested together with [Claude Code](https://claude.com/claude-code), one at a time: research, build, test, document, publish.
 
 ## License
 

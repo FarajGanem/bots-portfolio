@@ -1,0 +1,101 @@
+{
+  "2026-12-01-launch-planning.vtt": {
+    "date": "2026-12-01",
+    "tasks": [
+      {
+        "words": [
+          "printer"
+        ],
+        "owner": "Omar Reyes",
+        "due": "2026-12-03"
+      },
+      {
+        "words": [
+          "descriptions"
+        ],
+        "owner": "Mei Tanaka",
+        "due": "2026-12-02"
+      },
+      {
+        "words": [
+          "photographer"
+        ],
+        "owner": "Lukas Brandt",
+        "due": "2026-12-11"
+      },
+      {
+        "words": [
+          "prices"
+        ],
+        "owner": "Lukas Brandt",
+        "due": null
+      }
+    ]
+  },
+  "2026-12-02-weekly-operations.vtt": {
+    "date": "2026-12-02",
+    "tasks": [
+      {
+        "words": [
+          "carrier"
+        ],
+        "owner": "Sam Okafor",
+        "due": "2026-12-02"
+      },
+      {
+        "words": [
+          "answer"
+        ],
+        "owner": "Sam Okafor",
+        "due": null
+      },
+      {
+        "words": [
+          "order"
+        ],
+        "owner": "Nina Petrov",
+        "due": "2026-12-04"
+      },
+      {
+        "words": [
+          "train"
+        ],
+        "owner": "Nina Petrov",
+        "due": "2026-12-07"
+      },
+      {
+        "words": [
+          "holiday"
+        ],
+        "owner": "Rosa Klein",
+        "due": "2026-12-16"
+      }
+    ]
+  },
+  "2026-12-03-client-call.txt": {
+    "date": "2026-12-03",
+    "tasks": [
+      {
+        "words": [
+          "kitchen"
+        ],
+        "owner": "Ana Ruiz",
+        "due": "2026-12-11"
+      },
+      {
+        "words": [
+          "headcount"
+        ],
+        "owner": "Peter Hale",
+        "due": "2026-12-09"
+      },
+      {
+        "words": [
+          "quote"
+        ],
+        "owner": "Ana Ruiz",
+        "due": null
+      }
+    ]
+  }
+}
