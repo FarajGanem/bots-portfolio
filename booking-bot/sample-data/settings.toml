@@ -1,0 +1,69 @@
+# A fictional hair studio. Copy this file and change it to match your business.
+name = "Fern & Fold Hair Studio"
+timezone = "Europe/Amsterdam"
+currency = "€"
+
+# Facts the bot may tell customers. Anything else goes to a person.
+facts = """
+Address: 12 Example Street. There is a tram stop in front of the door and no parking.
+Payment is by card or cash after the appointment.
+Children are welcome. A child's haircut is booked as a normal haircut.
+"""
+
+# A person takes over when a message has one of these words.
+ask_a_person = [
+    "human", "real person", "complaint", "complain", "refund",
+    "allergic", "allergy", "burning", "burned", "burnt", "rash", "itchy", "bleeding",
+]
+
+[rules]
+step_minutes = 30        # appointments start on this grid
+notice_minutes = 120     # earliest start, counted from now
+days_ahead = 60          # latest day that can be booked
+max_active = 3           # upcoming appointments per customer
+reminders_hours = [24, 2]
+
+[closed]
+"2027-01-01" = "New Year's Day"
+
+[services.haircut]
+name = "Haircut"
+minutes = 45
+break_after = 15         # cleaning time, blocked but not shown to the customer
+price = 38
+words = ["haircut", "hair cut", "cut", "trim my hair", "trim"]
+
+[services.colour]
+name = "Colour"
+minutes = 120
+break_after = 0
+price = 95
+words = ["colour", "color", "dye", "highlights", "balayage"]
+
+[services.beard]
+name = "Beard trim"
+minutes = 30
+break_after = 0
+price = 18
+words = ["beard", "beard trim", "shave"]
+
+[[staff]]
+name = "Iris"
+services = ["haircut", "colour"]
+calendar = ""            # Google Calendar id, optional
+[staff.hours]
+tue = "09:00-17:00"
+wed = "09:00-17:00"
+thu = "12:00-20:00"
+fri = "09:00-17:00"
+sat = "10:00-15:00"
+
+[[staff]]
+name = "Jonas"
+services = ["haircut", "beard"]
+calendar = ""
+[staff.hours]
+mon = "10:00-18:00"
+tue = "10:00-18:00"
+thu = "12:00-20:00"
+fri = "10:00-18:00"
