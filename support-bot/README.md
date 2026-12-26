@@ -73,4 +73,5 @@ support-bot --offline eval
 | `src/support_bot/telegram_app.py` | Telegram chat, team group and ticket replies |
 | `src/support_bot/store.py` | Conversations and tickets in SQLite |
 | `src/support_bot/evaluate.py` | Accuracy report |
+| `src/support_bot/status.py`, `bot.toml` | Connection to the [control center](../control-center/) |
 | `sample-data/` | Fictional documents, settings and test questions |

@@ -13,6 +13,12 @@ Working bots that take over routine office tasks. Each one solves a clear busine
 | [Booking bot](booking-bot/) | Books, moves and cancels appointments in a Telegram chat | Confirmed appointments, reminders and an up-to-date calendar |
 | [Code review bot](review-bot/) | Reads pull requests on GitHub and tries to disprove its own findings | Comments on the exact line, with a fix when there is one |
 
+## One place to manage them
+
+The [control center](control-center/) runs all the bots from one page. It collects everything that needs a person, restarts bots that crash, keeps the Claude API key in one place and enforces a monthly budget. [Any bot can be connected](control-center/CONNECTING.md) with a small file and a status command.
+
+[![Items from all bots wait in one list, and an invoice is accepted with one click](control-center/demo.gif)](control-center/)
+
 ## What they have in common
 
 - **AI reads, code decides.** Claude handles language. Sums, scores, dates and permissions are ordinary code that can be read and tested.

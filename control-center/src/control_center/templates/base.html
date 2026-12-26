@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Overview{% endblock %} · Control center</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/icon.svg">
+<script src="/static/live.js" defer></script>
+</head>
+<body>
+{% set here = request.url.path %}
+<header><div class="inner">
+  <a class="name" href="/">Control center</a>
+  <a href="/" {% if here == "/" %}aria-current="page"{% endif %}>Overview</a>
+  <a href="/claude" {% if here == "/claude" %}aria-current="page"{% endif %}>Claude and costs</a>
+  <a href="/activity" {% if here == "/activity" %}aria-current="page"{% endif %}>Activity</a>
+  <form method="post" action="/stop-all"><button class="stop" data-sure="Click again to stop everything">Stop everything</button></form>
+</div></header>
+<div class="lost" role="status">The control center does not answer. Is it still running?</div>
+<main>
+{% if message %}<div class="message {{ message[0] }}" role="status">{{ message[1] }}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

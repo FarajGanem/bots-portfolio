@@ -1,0 +1,61 @@
+# Connects this bot to the control center. See ../control-center/CONNECTING.md.
+contract = 1
+name = "lead-bot"
+title = "Lead bot"
+description = "Scores incoming sales leads and assigns each one to the right salesperson."
+command = "lead-bot"
+offline_flag = "--offline"
+demo = [["send", "sample-data/leads.json", "--url", "http://127.0.0.1:{port}"]]
+
+[[settings]]
+name = "LEAD_BOT_SECRET"
+label = "Signing secret"
+help = "Your website signs each lead with it. The control center makes one for you. To use it on your website, type your own value here."
+required = true
+secret = true
+generate = true
+
+[[settings]]
+name = "DASHBOARD_PASSWORD"
+label = "Inbox password"
+help = "The user name is sales. Optional while the inbox is open only on this computer."
+secret = true
+
+[[settings]]
+name = "NOTIFY_WEBHOOK_URL"
+label = "Slack webhook"
+help = "Announces each hot lead."
+secret = true
+
+[[settings]]
+name = "LEAD_BOT_SETTINGS"
+label = "Settings file"
+help = "Your products, salespeople and scoring points."
+default = "sample-data/settings.toml"
+
+[[settings]]
+name = "LEAD_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[service]
+label = "Inbox"
+args = ["--settings", "{LEAD_BOT_SETTINGS}", "--database", "{data}/lead-bot.db", "serve", "--port", "{port}"]
+port = 8000
+health = "/health"
+page = "/"
+
+[status]
+args = ["--settings", "{LEAD_BOT_SETTINGS}", "--database", "{data}/lead-bot.db", "status", "--json"]
+
+[[tasks]]
+id = "import"
+label = "Import leads from a CSV file"
+help = "Columns: name, email, company, country, message. Leads that were imported before are skipped."
+args = ["--settings", "{LEAD_BOT_SETTINGS}", "--database", "{data}/lead-bot.db", "import", "{file}"]
+
+[[tasks.inputs]]
+name = "file"
+label = "CSV file"
+type = "file"
+accept = ".csv"

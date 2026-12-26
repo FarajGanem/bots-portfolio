@@ -89,4 +89,5 @@ lead-bot --offline eval sample-data/labelled-held-out.jsonl
 | `src/lead_bot/office.py` | Runs a lead through all steps |
 | `src/lead_bot/store.py` | Leads and decisions in SQLite |
 | `src/lead_bot/evaluate.py` | Accuracy report |
+| `src/lead_bot/status.py`, `bot.toml` | Connection to the [control center](../control-center/) |
 | `sample-data/` | Fictional company, leads and labelled messages |

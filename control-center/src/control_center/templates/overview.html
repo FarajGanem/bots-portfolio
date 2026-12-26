@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "parts.html" import show_badge, counts, item %}
+{% block content %}
+{% for problem in center.problems %}<div class="message bad">Not connected: {{ problem }}</div>{% endfor %}
+<div id="top" data-live>
+  <div class="tiles">
+    <div class="card tile"><b>{{ running }}</b><span class="muted">{{ "service" if running == 1 else "services" }} on</span></div>
+    <div class="card tile"><b>{{ waiting | length }}</b><span class="muted">waiting for a person</span></div>
+    <div class="card tile"><b>{{ center.store.spent() | money }}</b><span class="muted">estimated Claude cost this month</span></div>
+    <div class="card tile"><b>${{ "{:,.2f}".format(center.budget()) }}</b><span class="muted">{% if center.api_key() %}monthly limit{% else %}monthly limit, Claude is off{% endif %}</span></div>
+  </div>
+  {% for text in over %}<div class="message bad" role="alert">{{ text }} <a href="/claude">Change the budget</a></div>{% endfor %}
+  {% for bot in broken %}<div class="message bad" role="alert"><a href="/bots/{{ bot.name }}">{{ bot.manifest.title }}</a>: {{ bot.service.problem }}</div>{% endfor %}
+  {% for bot in silent %}<div class="message bad" role="alert"><a href="/bots/{{ bot.name }}">{{ bot.manifest.title }}</a>: {{ bot.status_problem }}</div>{% endfor %}
+</div>
+
+<h2>Bots</h2>
+<div class="bots" id="bots" data-live>
+  {% for bot in center.bots.values() %}
+  <div class="card">
+    <div class="row"><h3><a href="/bots/{{ bot.name }}">{{ bot.manifest.title }}</a></h3><span class="push">{{ show_badge(badge(bot)) }}</span></div>
+    <p class="muted">{{ bot.manifest.description }}</p>
+    {{ counts(bot) }}
+    <div class="row">
+      {% if bot.service and bot.is_installed %}
+        {% if bot.service.is_on %}
+        {% if bot.manifest.service.page %}<a class="button" href="http://127.0.0.1:{{ bot.manifest.service.port }}{{ bot.manifest.service.page }}" target="_blank" rel="noopener">Open</a>{% endif %}
+        <form method="post" action="/bots/{{ bot.name }}/service/stop"><button class="quiet">Stop</button></form>
+        {% elif not center.missing(bot) %}
+        <form method="post" action="/bots/{{ bot.name }}/service/start"><button>Start</button></form>
+        {% endif %}
+      {% endif %}
+      <a class="button quiet" href="/bots/{{ bot.name }}">{{ "Set up" if badge(bot)[1] == "Needs setup" else "Manage" }}</a>
+      <span class="muted push">{{ "Claude" if center.uses_claude(bot.name) else "Offline mode" }}</span>
+    </div>
+  </div>
+  {% else %}
+  <div class="card">No bots were found in {{ center.root }}. Each bot needs a bot.toml file in its folder.</div>
+  {% endfor %}
+</div>
+
+<h2>Needs you</h2>
+<div class="card queue" id="queue" data-live>
+  {% for bot, thing in waiting %}{{ item(bot, thing, "overview") }}{% else %}
+  <div class="item muted">Nothing is waiting. Items appear here when a bot needs a person.</div>
+  {% endfor %}
+</div>
+<form method="post" action="/refresh" class="row"><span class="muted push">Running bots are checked every minute</span><button class="quiet">Check now</button></form>
+{% endblock %}
