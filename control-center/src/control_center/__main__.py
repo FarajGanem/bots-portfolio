@@ -92,7 +92,7 @@ def demo(args) -> None:
                     break
                 time.sleep(0.2)
         for step in bot.manifest.demo:
-            done = subprocess.run(
+            result = subprocess.run(
                 center.command(bot, step),
                 cwd=bot.folder,
                 env=center.environment(bot),
@@ -100,9 +100,12 @@ def demo(args) -> None:
                 text=True,
                 encoding="utf-8",
             )
-            if done.returncode:
-                print(f"{bot.manifest.title}: {(done.stderr or done.stdout).strip()}")
-        print(f"{bot.manifest.title}: sample data loaded")
+            if result.returncode:
+                print(f"{bot.manifest.title}: {(result.stderr or result.stdout).strip()}")
+        done = (
+            "sample data loaded" if bot.manifest.demo else "connected, has no sample data to load"
+        )
+        print(f"{bot.manifest.title}: {done}")
     serve(center)
 
 
