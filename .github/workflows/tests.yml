@@ -23,6 +23,7 @@ jobs:
           - meeting-bot
           - booking-bot
           - review-bot
+          - phone-bot
         python: ["3.11", "3.13"]
     defaults:
       run:

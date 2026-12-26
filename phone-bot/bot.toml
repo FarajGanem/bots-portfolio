@@ -1,0 +1,83 @@
+# Describes this bot to the control center in this repository.
+contract = 1
+name = "phone-bot"
+title = "Phone bot"
+description = "Answers calls, takes messages and connects urgent callers"
+command = "phone-bot"
+offline_flag = "--offline"
+env = { DATABASE_FILE = "{data}/phone-bot.db" }
+demo = [["demo"]]
+
+[[settings]]
+name = "TWILIO_AUTH_TOKEN"
+label = "Twilio auth token"
+help = "From the Twilio console. A random value is made for trials, but real calls need your own."
+required = true
+secret = true
+generate = true
+
+[[settings]]
+name = "PUBLIC_URL"
+label = "Public address"
+help = "Where Twilio reaches this bot, starting with https://. Needs a password below."
+
+[[settings]]
+name = "TRANSFER_NUMBER"
+label = "Person on call"
+help = "Phone number with country code. Empty means that calls are never transferred."
+
+[[settings]]
+name = "DASHBOARD_PASSWORD"
+label = "Password for the messages page"
+help = "The user name is office."
+secret = true
+
+[[settings]]
+name = "NOTIFY_WEBHOOK_URL"
+label = "Slack webhook"
+help = "Announces each message in Slack."
+secret = true
+
+[[settings]]
+name = "PHONE_BOT_SETTINGS"
+label = "Settings file"
+help = "Greeting, facts, urgent words and limits."
+default = "sample-data/settings.toml"
+
+[[settings]]
+name = "PHONE_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[service]
+label = "Answer the phone"
+args = ["serve", "--port", "{port}"]
+port = 8030
+health = "/health"
+page = "/"
+
+[status]
+args = ["status", "--json"]
+
+[[tasks]]
+id = "demo"
+label = "Play sample calls"
+help = "Adds five invented calls to the messages page."
+args = ["demo"]
+
+[[tasks]]
+id = "done"
+label = "Mark a message as called back"
+args = ["done", "{number}"]
+
+[[tasks.inputs]]
+name = "number"
+label = "Message number"
+type = "text"
+required = true
+
+[[tasks]]
+id = "eval"
+label = "Measure accuracy"
+help = "Runs the labelled sample calls."
+args = ["eval"]

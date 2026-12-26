@@ -12,6 +12,7 @@ Working bots that take over routine office tasks. Each one solves a clear busine
 | [Meeting bot](meeting-bot/) | Finds tasks, decisions and open questions in a meeting transcript | Minutes, a task list with owners and dates, and a calendar file |
 | [Booking bot](booking-bot/) | Books, moves and cancels appointments in a Telegram chat | Confirmed appointments, reminders and an up-to-date calendar |
 | [Code review bot](review-bot/) | Reads pull requests on GitHub and tries to disprove its own findings | Comments on the exact line, with a fix when there is one |
+| [Phone bot](phone-bot/) | Answers the phone, takes messages and spots urgent calls | Messages with a number the caller confirmed, and urgent callers connected to a person |
 
 ## One place to manage them
 
@@ -55,9 +56,13 @@ All demos show the offline mode with invented data.
 
 [![Four problems in a change get a comment under the line that causes them](review-bot/demo.gif)](review-bot/)
 
+### Phone bot
+
+[![A caller leaves a message, and a caller with a leak is connected to a person](phone-bot/demo.gif)](phone-bot/)
+
 ## Built with
 
-Python, the [Claude API](https://platform.claude.com/docs) with structured outputs, SQLite, FastAPI and python-telegram-bot. The bots were designed, written and tested together with [Claude Code](https://claude.com/claude-code), one at a time: research, build, test, document, publish.
+Python, the [Claude API](https://platform.claude.com/docs) with structured outputs, SQLite, FastAPI, python-telegram-bot and Twilio. The bots were designed, written and tested together with [Claude Code](https://claude.com/claude-code), one at a time: research, build, test, document, publish.
 
 ## License
 
