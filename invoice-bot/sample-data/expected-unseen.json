@@ -1,0 +1,46 @@
+{
+  "bill-of-services.pdf": {
+    "supplier": "Quillmark Print House",
+    "number": "Q-5521",
+    "date": "2026-10-12",
+    "currency": "GBP",
+    "iban": "GB41TEST20000000000001",
+    "lines": 2,
+    "subtotal": "225.00",
+    "tax": "45.00",
+    "total": "270.00"
+  },
+  "amount-first.pdf": {
+    "supplier": "Fernway Couriers",
+    "number": "FW/26/0098",
+    "date": "2026-10-19",
+    "currency": "GBP",
+    "iban": "GB14TEST20000000000002",
+    "lines": 1,
+    "subtotal": "1050.00",
+    "tax": "210.00",
+    "total": "1260.00"
+  },
+  "german.pdf": {
+    "supplier": "Kupferberg Leuchten GmbH",
+    "number": "2026-0713",
+    "date": "2026-10-21",
+    "currency": "EUR",
+    "iban": "GB84TEST20000000000003",
+    "lines": 1,
+    "subtotal": "534.00",
+    "tax": "106.80",
+    "total": "640.80"
+  },
+  "statement-style.pdf": {
+    "supplier": "Millbrook Cleaning Services",
+    "number": "MC3307",
+    "date": "2026-10-26",
+    "currency": "GBP",
+    "iban": "GB57TEST20000000000004",
+    "lines": 2,
+    "subtotal": "635.00",
+    "tax": "127.00",
+    "total": "762.00"
+  }
+}

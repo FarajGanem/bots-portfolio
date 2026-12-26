@@ -7,10 +7,15 @@ Working bots that take over routine office tasks. Each one solves one clear busi
 | Bot | What it does |
 |---|---|
 | [Support bot](support-bot/) | Answers customers on Telegram from the business's own documents, shows its source, and hands off to a person when it is not sure |
+| [Invoice bot](invoice-bot/) | Reads invoices from PDFs and photos, checks sums, duplicates and bank accounts, and writes an Excel report |
 
 ## Support bot
 
 [![Support bot demo](support-bot/demo.gif)](support-bot/)
+
+## Invoice bot
+
+[![Invoice bot demo](invoice-bot/demo.gif)](invoice-bot/)
 
 ## License
 

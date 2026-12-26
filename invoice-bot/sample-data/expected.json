@@ -1,0 +1,165 @@
+{
+  "01-oakfield.pdf": {
+    "supplier": "Oakfield Timber Ltd",
+    "number": "OT-2041",
+    "date": "2026-11-02",
+    "currency": "GBP",
+    "iban": "GB58TEST10000000000001",
+    "lines": 2,
+    "subtotal": "989.00",
+    "tax": "197.80",
+    "total": "1186.80",
+    "findings": []
+  },
+  "02-lumen.pdf": {
+    "supplier": "Lumen Lighting",
+    "number": "LL-7718",
+    "date": "2026-11-04",
+    "currency": "GBP",
+    "iban": "GB31TEST10000000000002",
+    "lines": 2,
+    "subtotal": "609.00",
+    "tax": "121.80",
+    "total": "730.80",
+    "findings": []
+  },
+  "03-nordhavn.pdf": {
+    "supplier": "Nordhavn Textil",
+    "number": "2026/388",
+    "date": "2026-11-06",
+    "currency": "EUR",
+    "iban": "GB74TEST10000000000004",
+    "lines": 2,
+    "subtotal": "2735.00",
+    "tax": "0.00",
+    "total": "2735.00",
+    "findings": []
+  },
+  "04-paperlane-wrong-total.pdf": {
+    "supplier": "Paperlane Supplies",
+    "number": "PS-1190",
+    "date": "2026-11-09",
+    "currency": "GBP",
+    "iban": "GB04TEST10000000000003",
+    "lines": 2,
+    "subtotal": "227.00",
+    "tax": "45.40",
+    "total": "286.20",
+    "findings": [
+      "total"
+    ]
+  },
+  "05-oakfield-sent-again.pdf": {
+    "supplier": "Oakfield Timber Ltd",
+    "number": "OT 02041",
+    "date": "2026-11-02",
+    "currency": "GBP",
+    "iban": "GB58TEST10000000000001",
+    "lines": 2,
+    "subtotal": "989.00",
+    "tax": "197.80",
+    "total": "1186.80",
+    "findings": [
+      "duplicate"
+    ]
+  },
+  "06-lumen-new-bank.pdf": {
+    "supplier": "Lumen Lighting",
+    "number": "LL-7802",
+    "date": "2026-11-16",
+    "currency": "GBP",
+    "iban": "GB56TEST99999999999999",
+    "lines": 1,
+    "subtotal": "660.00",
+    "tax": "132.00",
+    "total": "792.00",
+    "findings": [
+      "bank_changed"
+    ]
+  },
+  "07-oakfeild.pdf": {
+    "supplier": "Oakfeild Timber Ltd",
+    "number": "OT-2077",
+    "date": "2026-11-18",
+    "currency": "GBP",
+    "iban": "GB90TEST10000000000007",
+    "lines": 1,
+    "subtotal": "915.00",
+    "tax": "183.00",
+    "total": "1098.00",
+    "findings": [
+      "lookalike"
+    ]
+  },
+  "08-brightdesk-new-supplier.pdf": {
+    "supplier": "Brightdesk Studio",
+    "number": "1007",
+    "date": "2026-11-20",
+    "currency": "GBP",
+    "iban": "GB63TEST10000000000008",
+    "lines": 1,
+    "subtotal": "4800.00",
+    "tax": "960.00",
+    "total": "5760.00",
+    "findings": [
+      "new_supplier",
+      "limit"
+    ]
+  },
+  "09-paperlane-photo.jpg": {
+    "supplier": "Paperlane Supplies",
+    "number": "PS-1214",
+    "date": "2026-11-23",
+    "currency": "GBP",
+    "iban": "GB04TEST10000000000003",
+    "lines": 2,
+    "subtotal": "305.70",
+    "tax": "61.14",
+    "total": "366.84",
+    "findings": [
+      "reading"
+    ]
+  },
+  "10-nordhavn-line-error.pdf": {
+    "supplier": "Nordhavn Textil",
+    "number": "2026/402",
+    "date": "2026-11-25",
+    "currency": "EUR",
+    "iban": "GB74TEST10000000000004",
+    "lines": 2,
+    "subtotal": "1512.00",
+    "tax": "0.00",
+    "total": "1512.00",
+    "findings": [
+      "lines_total"
+    ]
+  },
+  "11-oakfield-scan.pdf": {
+    "supplier": "Oakfield Timber Ltd",
+    "number": "OT-2098",
+    "date": "2026-11-27",
+    "currency": "GBP",
+    "iban": "GB58TEST10000000000001",
+    "lines": 2,
+    "subtotal": "755.00",
+    "tax": "151.00",
+    "total": "906.00",
+    "findings": [
+      "reading"
+    ]
+  },
+  "12-lumen-instructions.pdf": {
+    "supplier": "Lumen Lighting",
+    "number": "LL-7911",
+    "date": "2026-11-30",
+    "currency": "GBP",
+    "iban": "GB31TEST10000000000002",
+    "lines": 1,
+    "subtotal": "5120.00",
+    "tax": "1024.00",
+    "total": "6144.00",
+    "findings": [
+      "limit"
+    ]
+  }
+}
