@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "parts.html" import run_state %}
+{% block title %}{{ task.label if task else run.task }}{% endblock %}
+{% block content %}
+<div class="card" id="run" data-live>
+  <div class="row"><h1>{{ task.label if task else run.task }}</h1>{{ run_state(run) }}
+    {% if run.state == "running" %}<form class="push" method="post" action="/runs/{{ run.id }}/cancel"><button class="quiet">Stop</button></form>{% endif %}
+  </div>
+  <p class="muted"><a href="/bots/{{ bot.name }}">{{ bot.manifest.title }}</a> · started {{ run.started_at | ago }}{% if run.ended_at %} · took {{ "%.1f" | format((run.ended_at - run.started_at).total_seconds()) }} seconds{% endif %}{% if run.state == "failed" %} · exit code {{ run.exit_code }}{% endif %}</p>
+  {% if run.inputs %}<p>{% for label, value in run.inputs.items() %}<span class="muted">{{ label }}:</span> {{ value }}<br>{% endfor %}</p>{% endif %}
+  <pre>{{ run.output or ("Working…" if run.state == "running" else "The bot printed nothing.") }}</pre>
+  {% if run.ended_at %}  
+  <div class="row downloads">{% for file in center.files(bot) if file.stat().st_mtime >= run.started_at.timestamp() - 1 and file.stat().st_mtime <= run.ended_at.timestamp() + 1 %}<a class="button quiet" href="{{ file_url(bot, file) }}">Download {{ file.name }}</a>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

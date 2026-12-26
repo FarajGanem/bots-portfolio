@@ -1,0 +1,36 @@
+{% macro show_badge(value) %}<span class="badge {{ value[0] }}">{{ value[1] }}</span>{% endmacro %}
+
+{% macro counts(bot) %}
+{% if bot.status and bot.status.counts %}
+<dl class="counts">
+  {% for count in bot.status.counts %}<div><dt>{{ count.label }}</dt><dd>{{ count.value }}</dd></div>{% endfor %}
+</dl>
+{% endif %}
+{% endmacro %}
+
+{% macro item(bot, thing, origin) %}
+<div class="item">
+  {% if origin == "overview" %}<a class="who" href="/bots/{{ bot.name }}">{{ bot.manifest.title }}</a>{% endif %}
+  <div class="what">
+    <strong>{{ thing.title }}</strong>
+    <p class="muted">{{ thing.detail }}{% if thing.at %} · {{ thing.at | ago }}{% endif %}</p>
+  </div>
+  <div class="do">
+    {% if thing.page and bot.manifest.service and bot.manifest.service.port and bot.service.is_on %}
+    <a class="button" href="http://127.0.0.1:{{ bot.manifest.service.port }}{{ thing.page }}" target="_blank" rel="noopener">Open</a>
+    {% endif %}
+    {% if thing.action and bot.manifest.task(thing.action.task) %}
+    <form method="post" action="/bots/{{ bot.name }}/tasks/{{ thing.action.task }}">
+      {% for name, value in thing.action.inputs.items() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+      <button>{{ thing.action.label or bot.manifest.task(thing.action.task).label }}</button>
+    </form>
+    {% endif %}
+    <form method="post" action="/bots/{{ bot.name }}/dismiss">
+      <input type="hidden" name="item" value="{{ thing.id }}"><input type="hidden" name="from" value="{{ origin }}">
+      <button class="quiet">Dismiss</button>
+    </form>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro run_state(run) %}{{ show_badge({"done": ("good", "Done"), "failed": ("bad", "Failed"), "running": ("wait", "Running")}[run.state]) }}{% endmacro %}

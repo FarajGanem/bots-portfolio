@@ -74,11 +74,14 @@ class Store:
     def current_ticket(self, chat_id: str) -> Ticket | None:
         return self._ticket("closed_at IS NULL AND chat_id = ?", chat_id)
 
-    def close_ticket(self, ticket_id: int) -> None:
-        self._run(
-            "UPDATE tickets SET closed_at = CURRENT_TIMESTAMP WHERE id = ? AND closed_at IS NULL",
+    def close_ticket(self, ticket_id: int) -> bool:
+        """Returns False when there was no open ticket with this number."""
+        rows = self._run(
+            "UPDATE tickets SET closed_at = CURRENT_TIMESTAMP WHERE id = ? AND closed_at IS NULL "
+            "RETURNING id",
             ticket_id,
         )
+        return bool(rows)
 
     def link_relay(self, agent_message_id: int, ticket_id: int) -> None:
         self._run("INSERT OR REPLACE INTO relays VALUES (?, ?)", agent_message_id, ticket_id)

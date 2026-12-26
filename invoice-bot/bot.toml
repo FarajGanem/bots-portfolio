@@ -1,0 +1,61 @@
+# Connects this bot to the control center. See ../control-center/CONNECTING.md.
+contract = 1
+name = "invoice-bot"
+title = "Invoice bot"
+description = "Reads invoices from PDFs and photos, and checks sums, duplicates and bank accounts."
+command = "invoice-bot"
+offline_flag = "--offline"
+demo = [
+  ["--ledger", "{data}/ledger.db", "--report", "{output}/invoices.xlsx", "read", "sample-data/invoices"],
+]
+
+[[settings]]
+name = "INVOICE_BOT_SETTINGS"
+label = "Settings file"
+help = "Your approval limit, tax rates and supplier list."
+default = "sample-data/settings.toml"
+
+[[settings]]
+name = "INVOICE_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[status]
+args = ["--settings", "{INVOICE_BOT_SETTINGS}", "--ledger", "{data}/ledger.db", "status", "--json"]
+
+[[tasks]]
+id = "read"
+label = "Read invoices"
+help = "New files are read and checked together with all earlier ones. The Excel report appears under Files."
+args = ["--settings", "{INVOICE_BOT_SETTINGS}", "--ledger", "{data}/ledger.db", "--report", "{output}/invoices.xlsx", "read", "{files}"]
+
+[[tasks.inputs]]
+name = "files"
+label = "Invoices"
+type = "files"
+accept = ".pdf,.png,.jpg,.jpeg,.webp"
+folder = "invoices"
+
+[[tasks]]
+id = "accept"
+label = "Accept an invoice"
+help = "Marks the findings on one invoice as checked by a person."
+args = ["--settings", "{INVOICE_BOT_SETTINGS}", "--ledger", "{data}/ledger.db", "--report", "{output}/invoices.xlsx", "accept", "{file}"]
+
+[[tasks.inputs]]
+name = "file"
+label = "File name, as shown in the report"
+
+[[tasks]]
+id = "fix"
+label = "Correct a value"
+args = ["--settings", "{INVOICE_BOT_SETTINGS}", "--ledger", "{data}/ledger.db", "--report", "{output}/invoices.xlsx", "fix", "{file}", "{change}"]
+
+[[tasks.inputs]]
+name = "file"
+label = "File name, as shown in the report"
+
+[[tasks.inputs]]
+name = "change"
+label = "Correction"
+help = "For example total=1250.00"
