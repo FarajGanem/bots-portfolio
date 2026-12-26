@@ -11,6 +11,7 @@ Working bots that take over routine office tasks. Each one solves a clear busine
 | [Lead bot](lead-bot/) | Scores incoming sales leads and assigns each one to the right salesperson | An inbox with the reasons for each score and a draft reply |
 | [Meeting bot](meeting-bot/) | Finds tasks, decisions and open questions in a meeting transcript | Minutes, a task list with owners and dates, and a calendar file |
 | [Booking bot](booking-bot/) | Books, moves and cancels appointments in a Telegram chat | Confirmed appointments, reminders and an up-to-date calendar |
+| [Code review bot](review-bot/) | Reads pull requests on GitHub and tries to disprove its own findings | Comments on the exact line, with a fix when there is one |
 
 ## One place to manage them
 
@@ -49,6 +50,10 @@ All demos show the offline mode with invented data.
 ### Booking bot
 
 [![A customer books a haircut, moves it and gets a reminder](booking-bot/demo.gif)](booking-bot/)
+
+### Code review bot
+
+[![Four problems in a change get a comment under the line that causes them](review-bot/demo.gif)](review-bot/)
 
 ## Built with
 
