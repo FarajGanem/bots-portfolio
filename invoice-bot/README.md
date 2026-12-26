@@ -81,4 +81,5 @@ invoice-bot --offline eval sample-data/unseen sample-data/expected-unseen.json
 | `src/invoice_bot/pipeline.py`, `ledger.py` | Reads new files once and remembers them in SQLite |
 | `src/invoice_bot/report.py` | Excel report |
 | `src/invoice_bot/evaluate.py` | Accuracy per field |
+| `src/invoice_bot/status.py`, `bot.toml` | Connection to the [control center](../control-center/) |
 | `sample-data/` | Invented invoices, the scripts that draw them, suppliers and settings |

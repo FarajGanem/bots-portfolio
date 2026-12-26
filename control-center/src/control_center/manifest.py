@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 CONTRACT = 1
 PLACEHOLDER = re.compile(r"\{([A-Za-z_][\w-]*)\}")
 FIXED = {"data", "output", "port"}
+MANAGED = {"ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"}
 
 Slug = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{0,39}$")]
 # A list inside the list is dropped as a whole when one of its values is empty.
@@ -85,12 +86,14 @@ class Manifest(Strict):
 
     @model_validator(mode="after")
     def names_must_match(self) -> Manifest:
+        # The control center has one place for the key, so a bot's own field for it is left out.
+        self.settings = [s for s in self.settings if s.name not in MANAGED]
         settings = [s.name for s in self.settings]
         tasks = [t.id for t in self.tasks]
         for kind, names in (("setting", settings), ("task", tasks)):
             if repeated := {n for n in names if names.count(n) > 1}:
                 raise ValueError(f"{kind} defined twice: {', '.join(sorted(repeated))}")
-        if clash := {"ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"} & {*settings, *self.env}:
+        if clash := MANAGED & set(self.env):
             raise ValueError(f"{', '.join(sorted(clash))} is set by the control center")
         known = FIXED | set(settings)
         places: list[tuple[str, Args, set[str]]] = [

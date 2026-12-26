@@ -1,6 +1,6 @@
 # Business bots built with Claude
 
-Four working bots that take over routine office tasks. Each one solves a clear business problem, runs in a few minutes on invented sample data, and comes with automated tests and a user guide that states its limits.
+Working bots that take over routine office tasks. Each one solves a clear business problem, runs in a few minutes on invented sample data, and comes with automated tests and a user guide that states its limits.
 
 [![Tests](https://github.com/devilgan/bots-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/devilgan/bots-portfolio/actions/workflows/tests.yml)
 
@@ -10,13 +10,20 @@ Four working bots that take over routine office tasks. Each one solves a clear b
 | [Invoice bot](invoice-bot/) | Reads invoices from PDFs and photos, and checks sums, duplicates and bank accounts | An Excel report that says what is ready to pay and why the rest is not |
 | [Lead bot](lead-bot/) | Scores incoming sales leads and assigns each one to the right salesperson | An inbox with the reasons for each score and a draft reply |
 | [Meeting bot](meeting-bot/) | Finds tasks, decisions and open questions in a meeting transcript | Minutes, a task list with owners and dates, and a calendar file |
+| [Booking bot](booking-bot/) | Books, moves and cancels appointments in a Telegram chat | Confirmed appointments, reminders and an up-to-date calendar |
+
+## One place to manage them
+
+The [control center](control-center/) runs all the bots from one page. It collects everything that needs a person, restarts bots that crash, keeps the Claude API key in one place and enforces a monthly budget. [Any bot can be connected](control-center/CONNECTING.md) with a small file and a status command.
+
+[![Items from all bots wait in one list, and an invoice is accepted with one click](control-center/demo.gif)](control-center/)
 
 ## What they have in common
 
 - **AI reads, code decides.** Claude handles language. Sums, scores, dates and permissions are ordinary code that can be read and tested.
 - **Claims need evidence.** Answers, budgets and tasks must quote their source, and code looks the quote up before anyone sees the result.
-- **People stay in charge.** Uncertain cases go to a person. No bot pays, approves or emails anything on its own.
-- **They run without an API key.** Each bot has a simpler offline mode, so you can try all four for free.
+- **People stay in charge.** Uncertain cases go to a person. No bot pays, books or emails anything without a person's yes.
+- **They run without an API key.** Each bot has a simpler offline mode, so you can try them all for free.
 - **Honest numbers.** Every README shows measured results, including the bad ones, and says what has not been tested yet.
 
 ## Demos
@@ -38,6 +45,10 @@ All demos show the offline mode with invented data.
 ### Meeting bot
 
 [![Sentences in a transcript become tasks with owners and dates](meeting-bot/demo.gif)](meeting-bot/)
+
+### Booking bot
+
+[![A customer books a haircut, moves it and gets a reminder](booking-bot/demo.gif)](booking-bot/)
 
 ## Built with
 

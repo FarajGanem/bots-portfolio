@@ -26,6 +26,8 @@ def test_every_page_opens_with_a_strict_policy(browser, path):
     answer = browser.get(path)
     assert answer.status_code == 200
     assert "default-src 'self'" in answer.headers["content-security-policy"]
+    # With "no-referrer", browsers send forms with the origin "null", which is refused.
+    assert answer.headers["referrer-policy"] == "same-origin"
     # Inline scripts and styles would be blocked by that policy.
     assert " style=" not in answer.text and "onclick" not in answer.text
 

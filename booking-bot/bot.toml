@@ -1,0 +1,72 @@
+# Describes this bot to the control center in this repository.
+contract = 1
+name = "booking-bot"
+title = "Booking bot"
+description = "Books, moves and cancels appointments in a chat"
+command = "booking-bot"
+offline_flag = "--offline"
+
+[[settings]]
+name = "ANTHROPIC_API_KEY"
+label = "Claude API key"
+help = "Without it the bot runs in offline mode."
+secret = true
+
+[[settings]]
+name = "TELEGRAM_BOT_TOKEN"
+label = "Telegram bot token"
+help = "From @BotFather. Needed to run on Telegram."
+required = true
+secret = true
+
+[[settings]]
+name = "OWNER_CHAT_ID"
+label = "Your chat id"
+help = "Receives new bookings and questions. Send /id to the bot to see it."
+
+[[settings]]
+name = "BOOKING_BOT_SETTINGS"
+label = "Settings file"
+help = "Services, team, opening hours and rules."
+default = "sample-data/settings.toml"
+
+[[settings]]
+name = "GOOGLE_KEY_FILE"
+label = "Google key file"
+help = "Path to a service account key, to use Google Calendar."
+
+[[settings]]
+name = "BOOKING_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[service]
+label = "Telegram bot"
+args = ["--database", "{data}/booking-bot.db", "telegram"]
+
+[status]
+args = ["--database", "{data}/booking-bot.db", "status", "--json"]
+
+[[tasks]]
+id = "agenda"
+label = "Show the agenda"
+help = "Lists the appointments of the next 7 days."
+args = ["--database", "{data}/booking-bot.db", "agenda"]
+
+[[tasks]]
+id = "resolve"
+label = "Close a request"
+help = "Marks a customer's question as answered."
+args = ["--database", "{data}/booking-bot.db", "resolve", "{number}"]
+
+[[tasks.inputs]]
+name = "number"
+label = "Request number"
+type = "text"
+required = true
+
+[[tasks]]
+id = "eval"
+label = "Measure accuracy"
+help = "Runs the labelled test messages."
+args = ["eval"]
