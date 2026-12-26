@@ -5,12 +5,7 @@ title = "Booking bot"
 description = "Books, moves and cancels appointments in a chat"
 command = "booking-bot"
 offline_flag = "--offline"
-
-[[settings]]
-name = "ANTHROPIC_API_KEY"
-label = "Claude API key"
-help = "Without it the bot runs in offline mode."
-secret = true
+env = { DATABASE_FILE = "{data}/booking-bot.db" }
 
 [[settings]]
 name = "TELEGRAM_BOT_TOKEN"
@@ -42,22 +37,22 @@ default = "claude-opus-5-6"
 
 [service]
 label = "Telegram bot"
-args = ["--database", "{data}/booking-bot.db", "telegram"]
+args = ["telegram"]
 
 [status]
-args = ["--database", "{data}/booking-bot.db", "status", "--json"]
+args = ["status", "--json"]
 
 [[tasks]]
 id = "agenda"
 label = "Show the agenda"
 help = "Lists the appointments of the next 7 days."
-args = ["--database", "{data}/booking-bot.db", "agenda"]
+args = ["agenda"]
 
 [[tasks]]
 id = "resolve"
 label = "Close a request"
 help = "Marks a customer's question as answered."
-args = ["--database", "{data}/booking-bot.db", "resolve", "{number}"]
+args = ["resolve", "{number}"]
 
 [[tasks.inputs]]
 name = "number"

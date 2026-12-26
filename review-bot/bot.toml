@@ -1,0 +1,58 @@
+# Describes this bot to the control center in this repository.
+contract = 1
+name = "review-bot"
+title = "Code review bot"
+description = "Reviews pull requests on GitHub and comments on the exact line"
+command = "review-bot"
+offline_flag = "--offline"
+env = { DATABASE_FILE = "{data}/review-bot.db" }
+
+[[settings]]
+name = "GITHUB_TOKEN"
+label = "GitHub token"
+help = "Fine-grained token with Contents: read and Pull requests: read and write. Needed to watch repositories."
+required = true
+secret = true
+
+[[settings]]
+name = "REVIEW_REPOS"
+label = "Repositories"
+help = "owner/name, with commas between several. The bot posts reviews there."
+required = true
+
+[[settings]]
+name = "REVIEW_LABEL"
+label = "Label"
+help = "Review only pull requests with this label. Empty means all of them."
+default = "ai-review"
+
+[[settings]]
+name = "REVIEW_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[service]
+label = "Watch repositories"
+args = ["watch"]
+
+[status]
+args = ["status", "--json"]
+
+[[tasks]]
+id = "patch"
+label = "Review a patch file"
+help = "Writes a report. Nothing is posted to GitHub."
+args = ["patch", "{file}", "--output", "{output}/review.md"]
+
+[[tasks.inputs]]
+name = "file"
+label = "Patch or diff file"
+type = "file"
+accept = ".patch,.diff,.txt"
+required = true
+
+[[tasks]]
+id = "eval"
+label = "Measure accuracy"
+help = "Runs the sample changes with known problems."
+args = ["eval"]
