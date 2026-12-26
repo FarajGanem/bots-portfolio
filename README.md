@@ -8,6 +8,7 @@ Working bots that take over routine office tasks. Each one solves one clear busi
 |---|---|
 | [Support bot](support-bot/) | Answers customers on Telegram from the business's own documents, shows its source, and hands off to a person when it is not sure |
 | [Invoice bot](invoice-bot/) | Reads invoices from PDFs and photos, checks sums, duplicates and bank accounts, and writes an Excel report |
+| [Lead bot](lead-bot/) | Scores incoming sales leads with readable rules, assigns each one to the right salesperson and drafts the first reply |
 
 ## Support bot
 
@@ -16,6 +17,10 @@ Working bots that take over routine office tasks. Each one solves one clear busi
 ## Invoice bot
 
 [![Invoice bot demo](invoice-bot/demo.gif)](invoice-bot/)
+
+## Lead bot
+
+[![Lead bot demo](lead-bot/demo.gif)](lead-bot/)
 
 ## License
 

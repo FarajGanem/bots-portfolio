@@ -1,0 +1,71 @@
+# Everything here is invented. Replace it with your own company.
+company = "Northfold Studio"
+description = "a fictional company that designs and furnishes offices"
+countries = ["United Kingdom", "Ireland", "Germany", "Netherlands"]
+currency = "EUR"
+fallback = "Sales manager"          # gets leads that no salesperson can take
+hot_reply_minutes = 60              # a hot lead that waits longer is shown as late
+
+# The only facts a drafted reply may state.
+facts = """
+We design and furnish offices from 5 to 500 people.
+A first call takes 20 minutes and is free.
+Office design projects start at 15000 EUR.
+Furniture orders are delivered in 4 to 6 weeks.
+Acoustic panels can be tried for 14 days.
+We work in the United Kingdom, Ireland, Germany and the Netherlands.
+"""
+
+# Addresses at these domains get no points for a company email address.
+free_mail = [
+  "gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com", "live.com", "aol.com",
+  "proton.me", "gmx.de", "web.de", "freemail.example",
+]
+
+[products]                          # name = words that point to it
+"Office design" = ["design", "redesign", "layout", "fit-out", "refurbish", "renovate", "new office"]
+"Furniture" = ["furniture", "desk", "desks", "chair", "chairs", "table", "tables", "sofa"]
+"Acoustics" = ["acoustic", "acoustics", "noise", "noisy", "loud", "sound", "echo", "phone booth"]
+
+[points]
+budget_large = 30                   # at least budget_large_from
+budget_medium = 15                  # at least budget_medium_from
+size_large = 15                     # at least 50 people
+size_medium = 8                     # at least 10 people
+product = 15                        # asks for something we sell
+country = 10                        # in a country we serve
+country_not_served = -40
+company_email = 5                   # not a free mail address
+start_soon = 20                     # within 6 weeks
+start_later = 10                    # within 6 months
+wants_contact = 15                  # asks for a call, visit or quote
+
+[limits]
+budget_large_from = 20000
+budget_medium_from = 5000
+hot = 70                            # points needed
+warm = 35
+
+[[people]]
+name = "Maya"
+products = ["Office design"]
+countries = ["United Kingdom", "Ireland"]
+max_open = 8
+
+[[people]]
+name = "Jonas"
+products = ["Office design", "Acoustics"]
+countries = ["Germany", "Netherlands"]
+max_open = 8
+
+[[people]]
+name = "Priya"
+products = ["Furniture", "Acoustics"]
+countries = ["United Kingdom", "Ireland", "Germany", "Netherlands"]
+max_open = 10
+
+[[people]]
+name = "Tom"
+products = ["Furniture"]
+countries = ["United Kingdom", "Ireland", "Germany", "Netherlands"]
+max_open = 10

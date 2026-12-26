@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ row.lead.name }}{% endblock %}
+{% block content %}
+{% set lead = row.lead %}{% set decision = row.decision %}
+<div class="columns">
+  <div>
+    <div class="card">
+      <h2>{{ lead.name }}{% if lead.company %}, {{ lead.company }}{% endif %}</h2>
+      <p class="muted">{{ lead.email }}{% if lead.country %} · {{ lead.country }}{% endif %}</p>
+      <div class="message">{{ lead.message }}</div>
+    </div>
+    {% if decision %}
+    <div class="card">
+      <h2><span class="tier {{ decision.tier.split()[0] }}">{{ decision.tier | capitalize }}</span> {{ decision.score }} points</h2>
+      <ul>{% for reason in decision.reasons %}<li><span class="points">{{ "%+d" | format(reason.points) if reason.points else "" }}</span>{{ reason.text }}</li>{% endfor %}</ul>
+      <p>Owner: <b>{{ decision.owner }}</b>, {{ decision.owner_reason }}</p>
+    </div>
+    {% endif %}
+  </div>
+  <div class="card">
+    {% if not decision %}<p>This lead is still being read. Reload in a moment.</p>
+    {% elif row.status == "done" %}<h2>Answered</h2><div class="message">{{ row.reply or "No reply text was saved." }}</div>
+    {% else %}
+    <form method="post" action="/leads/{{ row.number }}/done">
+      <h2><label for="reply">{{ "Draft reply" if row.reply else "Notes" }}</label></h2>
+      <textarea id="reply" name="reply">{{ row.reply }}</textarea>
+      <p class="muted">Nothing is sent from here. Copy the text into your email, then mark the lead as answered.</p>
+      <button>Mark as answered</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
