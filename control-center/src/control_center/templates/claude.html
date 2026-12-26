@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Claude and costs{% endblock %}
+{% block content %}
+<h1>Claude and costs</h1>
+<p class="muted">Bots reach Claude through the control center. It keeps the key, counts each request and refuses new ones when a budget is used up.</p>
+
+<div class="card" id="spend" data-live>
+  <h3>Estimated cost per day, last 14 days (UTC)</h3>
+  {% if top %}
+  <div class="muted">Highest day: {{ top | money }}</div>
+  <div class="chart" role="img" aria-label="Estimated cost per day">
+    {% for date, micros in days %}
+    {% set height = (100 * micros / top) %}
+    <div class="day" tabindex="0"><svg viewBox="0 0 34 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="34" y="{{ 100 - height }}" height="{{ height }}"/></svg><span>{{ date.strftime("%d %b") }}: {{ micros | money }}</span></div>
+    {% endfor %}
+  </div>
+  <div class="axis muted"><span>{{ days[0][0].strftime("%d %b") }}</span><span>{{ days[-1][0].strftime("%d %b") }}</span></div>
+  {% else %}<p class="muted">No requests yet.</p>{% endif %}
+</div>
+
+{% if table %}
+<div class="card scroll" id="table" data-live>
+  <h3>This month</h3>
+  <table><tr><th>Bot</th><th>Model</th><th class="number">Requests</th><th class="number">Tokens in</th><th class="number">Tokens out</th><th class="number">Estimated cost</th></tr>
+  {% for bot, model, requests, tokens_in, tokens_out, micros in table %}
+  <tr><td>{{ center.bots[bot].manifest.title if bot in center.bots else bot }}</td><td>{{ model }}</td><td class="number">{{ requests }}</td><td class="number">{{ "{:,}".format(tokens_in) }}</td><td class="number">{{ "{:,}".format(tokens_out) }}</td><td class="number">{{ micros | money }}</td></tr>
+  {% endfor %}</table>
+</div>
+{% endif %}
+
+<h2>Key and limits</h2>
+<form class="card" method="post" action="/claude" autocomplete="off">
+  <div class="field">
+    <label for="api_key">Claude API key</label>
+    <input type="password" id="api_key" name="api_key" autocomplete="new-password" placeholder="{{ 'Saved. Type to replace it.' if source else ('Taken from ANTHROPIC_API_KEY' if center.api_key() else 'Not set. Bots run in offline mode.') }}">
+    {% if source %}<label class="check"><input type="checkbox" name="clear_key"> Remove the saved key</label>{% endif %}
+    <div class="muted">{% if center.offline %}The control center was started with --offline, so no key is used.{% else %}Stored in a file on this computer that only your user account can read. Bots never see it.{% endif %}</div>
+  </div>
+  <div class="field">
+    <label for="total">Monthly budget for all bots, in dollars</label>
+    <input type="number" id="total" name="budget:total" min="0" step="0.01" required value="{{ "{:.12g}".format(center.budget()) }}">
+    <progress class="meter" max="1" value="{{ [center.store.spent() / (center.budget() * 1e6), 1] | min if center.budget() else 1 }}">used</progress>
+    <div class="muted">{{ center.store.spent() | money }} used this month</div>
+  </div>
+  <div class="scroll"><table><tr><th>Bot</th><th>Use Claude</th><th>Own monthly budget (optional)</th><th class="number">Used</th></tr>
+    {% for bot in center.bots.values() %}
+    <tr><td>{{ bot.manifest.title }}</td>
+      <td><input type="checkbox" aria-label="Use Claude for {{ bot.manifest.title }}" name="on:{{ bot.name }}" {% if center.settings.get("claude-on", bot.name, True) %}checked{% endif %}></td>
+      <td><input type="number" aria-label="Budget for {{ bot.manifest.title }}" name="budget:{{ bot.name }}" min="0" step="0.01" value="{{ "{:.12g}".format(center.budget(bot.name)) if center.budget(bot.name) is not none }}"></td>
+      <td class="number">{{ center.store.spent(bot.name) | money }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <button>Save</button>
+</form>
+{% endblock %}

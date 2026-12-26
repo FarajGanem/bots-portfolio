@@ -21,6 +21,7 @@ from .evaluate import evaluate
 from .models import LeadIn
 from .office import LeadOffice
 from .reader import ClaudeReader, OfflineReader, Reader
+from .status import summary
 from .store import Store
 from .web import create_app, sign
 
@@ -100,6 +101,20 @@ def import_csv(args) -> None:
     print(f"{added} new leads, {skipped} lines skipped")
 
 
+def print_status(found: dict, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(found))
+        return
+    print(", ".join(f"{c['value']} {c['label']}" for c in found["counts"]))
+    for item in found["attention"]:
+        print(f"- {item['title']}\n  {item['detail']}")
+
+
+def status(args) -> None:
+    offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+    print_status(summary(args.database, "offline" if offline else "claude"), args.json)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="lead-bot", description=__doc__)
     parser.add_argument("--settings", type=Path, default=Path("sample-data/settings.toml"))
@@ -120,6 +135,9 @@ def main() -> None:
     measure = commands.add_parser("eval", help="measure accuracy on labelled messages")
     measure.add_argument("file", type=Path)
     measure.set_defaults(run=lambda a: print(run_eval(a)))
+    state = commands.add_parser("status", help="show the leads that need someone now")
+    state.add_argument("--json", action="store_true", help="print it for the control center")
+    state.set_defaults(run=status)
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     load_env_file()

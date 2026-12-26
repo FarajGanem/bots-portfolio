@@ -1,0 +1,67 @@
+# Connects this bot to the control center. See ../control-center/CONNECTING.md.
+contract = 1
+name = "support-bot"
+title = "Support bot"
+description = "Answers customers on Telegram from the business's own documents."
+command = "support-bot"
+offline_flag = "--offline"
+env = { DATABASE_FILE = "{data}/support-bot.db" }
+demo = [
+  ["ask", "How long does standard delivery take?"],
+  ["ask", "Can I return a lamp I have already used?"],
+  ["ask", "My parcel arrived damaged and I want to speak to a person"],
+]
+
+[[settings]]
+name = "TELEGRAM_BOT_TOKEN"
+label = "Telegram bot token"
+help = "From @BotFather. Needed to start the Telegram service."
+required = true
+secret = true
+
+[[settings]]
+name = "AGENT_CHAT_ID"
+label = "Support team chat"
+help = "Telegram group that receives handoffs. Send /id in the group to see its number."
+
+[[settings]]
+name = "KNOWLEDGE_DIR"
+label = "Folder with your documents"
+default = "sample-data/knowledge"
+
+[[settings]]
+name = "BUSINESS_FILE"
+label = "Business file"
+default = "sample-data/business.toml"
+
+[[settings]]
+name = "SUPPORT_BOT_MODEL"
+label = "Claude model"
+default = "claude-opus-5-6"
+
+[service]
+label = "Telegram bot"
+args = ["telegram"]
+
+[status]
+args = ["status", "--json"]
+
+[[tasks]]
+id = "ask"
+label = "Ask a test question"
+help = "Shows the answer a customer would get. A handoff opens a real ticket."
+args = ["ask", "{question}"]
+
+[[tasks.inputs]]
+name = "question"
+label = "Question"
+
+[[tasks]]
+id = "close"
+label = "Close a ticket"
+help = "The bot answers this customer again. The customer gets no message about it."
+args = ["close", "{ticket}"]
+
+[[tasks.inputs]]
+name = "ticket"
+label = "Ticket number"

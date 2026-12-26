@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import logging
 import os
 import sys
@@ -20,6 +21,7 @@ from .ledger import Ledger
 from .models import Invoice
 from .pipeline import check_all, read_folder
 from .report import write_report
+from .status import summary
 
 STATUSES = ("Ready", "Review", "Stop", "Accepted")
 FIXABLE = [n for n in Invoice.model_fields if n not in {"lines", "notes"}]
@@ -124,6 +126,21 @@ def fix(args, settings: Settings, ledger: Ledger) -> None:
     finish(args, settings, ledger)
 
 
+def print_status(found: dict, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(found))
+        return
+    print(", ".join(f"{c['value']} {c['label']}" for c in found["counts"]))
+    for item in found["attention"]:
+        print(f"- {item['title']}\n  {item['detail']}")
+
+
+def status(args, settings: Settings) -> None:
+    offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+    mode = "offline" if offline else "claude"
+    print_status(summary(args.ledger, settings, args.today, mode), args.json)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="invoice-bot", description=__doc__)
     parser.add_argument("--settings", type=Path, default=Path("sample-data/settings.toml"))
@@ -155,6 +172,8 @@ def main() -> None:
     test.add_argument("folder", type=Path)
     test.add_argument("expected", type=Path)
     test.set_defaults(run=score)
+    state = commands.add_parser("status", help="show the invoices that need a second look")
+    state.add_argument("--json", action="store_true", help="print it for the control center")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
@@ -163,6 +182,9 @@ def main() -> None:
     load_env_file()
     if "folder" in args and not args.folder.is_dir():
         sys.exit(f"{args.folder} is not a folder.")
+    if args.command == "status":
+        status(args, Settings.load(args.settings))
+        return
     args.ledger.parent.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(args.ledger)
     try:

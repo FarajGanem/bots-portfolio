@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "parts.html" import show_badge, counts, item, run_state %}
+{% block title %}{{ bot.manifest.title }}{% endblock %}
+{% block content %}
+{% set service = bot.manifest.service %}
+<div class="card" id="head" data-live>
+  <div class="row"><h1>{{ bot.manifest.title }}</h1>{{ show_badge(badge(bot)) }}
+    <div class="row push">
+    {% if service and bot.is_installed %}
+      {% if bot.service.is_on %}
+      {% if service.page %}<a class="button" href="http://127.0.0.1:{{ service.port }}{{ service.page }}" target="_blank" rel="noopener">Open {{ service.label | lower }}</a>{% endif %}
+      <form method="post" action="/bots/{{ bot.name }}/service/restart"><button class="quiet">Restart</button></form>
+      <form method="post" action="/bots/{{ bot.name }}/service/stop"><button class="quiet">Stop</button></form>
+      {% else %}<form method="post" action="/bots/{{ bot.name }}/service/start"><button>Start {{ service.label | lower }}</button></form>{% endif %}
+    {% endif %}
+    </div>
+  </div>
+  <p class="muted">{{ bot.manifest.description }} {{ "Uses Claude." if center.uses_claude(bot.name) else "Runs in offline mode, without Claude." }}</p>
+  {{ counts(bot) }}
+  {% if not bot.is_installed %}<div class="message bad">Not installed. Run <code>control-center setup</code>, then reload this page.</div>{% endif %}
+  {% if bot.service and bot.service.problem %}<div class="message bad">{{ bot.service.problem }}</div>{% endif %}
+  {% if bot.status_problem %}<div class="message bad">{{ bot.status_problem }}</div>{% endif %}
+</div>
+
+<div id="queue" data-live>
+{% if waiting %}<h2>Needs you</h2><div class="card queue">{% for thing in waiting %}{{ item(bot, thing, "bot") }}{% endfor %}</div>{% endif %}
+</div>
+
+{% if bot.manifest.tasks %}
+<h2>Tasks</h2>
+{% for task in bot.manifest.tasks %}
+<details class="card" {% if loop.first %}open{% endif %}>
+  <summary>{{ task.label }}</summary>
+  {% if task.help %}<div class="muted">{{ task.help }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" action="/bots/{{ bot.name }}/tasks/{{ task.id }}">
+    {% for input in task.inputs %}
+    <div class="field">
+      {% set id = task.id ~ "-" ~ input.name %}
+      <label for="{{ id }}">{{ input.label }}{% if not input.required %} <span class="muted">(optional)</span>{% endif %}</label>
+      {% if input.type == "choice" %}
+      <select id="{{ id }}" name="{{ input.name }}">{% if not input.required %}<option value=""></option>{% endif %}{% for choice in input.choices %}<option>{{ choice }}</option>{% endfor %}</select>
+      {% elif input.type == "text" %}
+      <input type="text" id="{{ id }}" name="{{ input.name }}" {% if input.required %}required{% endif %}>
+      {% else %}
+      <input type="file" id="{{ id }}" name="{{ input.name }}" {% if input.accept %}accept="{{ input.accept }}"{% endif %} {% if input.type == "files" %}multiple{% endif %} {% if input.required %}required{% endif %}>
+      {% endif %}
+      {% if input.help %}<div class="muted">{{ input.help }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button {% if not bot.is_installed %}disabled{% endif %}>Run</button>
+  </form>
+</details>
+{% endfor %}
+{% endif %}
+
+<div id="results" data-live>
+{% if files %}
+<h2>Files</h2>
+<div class="card scroll"><table><tr><th>File</th><th class="number">Size</th></tr>
+  {% for file in files %}<tr><td><a href="{{ file_url(bot, file) }}">{{ file.name }}</a></td><td class="number">{{ file | file_size }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% if runs %}
+<h2>Latest runs</h2>
+<div class="card scroll"><table><tr><th>Task</th><th>Result</th><th>Started</th></tr>
+  {% for run in runs %}<tr><td><a href="/runs/{{ run.id }}">{{ (bot.manifest.task(run.task) or {"label": run.task}).label }}</a></td><td>{{ run_state(run) }}</td><td class="muted">{{ run.started_at | ago }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+</div>
+
+{% if settings %}
+<h2>Settings</h2>
+<form class="card" method="post" action="/bots/{{ bot.name }}/settings" autocomplete="off">
+  {% for item, value, source in settings %}
+  <div class="field">
+    <label for="{{ item.name }}">{{ item.label }}{% if item.required and not value %} <span class="badge bad">Needed</span>{% endif %}</label>
+    {% if item.secret %}
+    <input type="password" id="{{ item.name }}" name="{{ item.name }}" autocomplete="new-password" placeholder="{{ 'Saved. Type to replace it.' if value else 'Not set' }}">
+    {% if source == "control center" %}<label class="check"><input type="checkbox" name="clear:{{ item.name }}"> {{ "Make a new one" if item.generate else "Remove the saved value" }}</label>{% endif %}
+    {% else %}
+    <input type="text" id="{{ item.name }}" name="{{ item.name }}" value="{{ value if source == 'control center' else '' }}" placeholder="{{ value if source != 'control center' else '' }}">
+    {% endif %}
+    <div class="muted">{{ item.help }}{% if source == ".env" %} Now taken from the bot's .env file.{% endif %}</div>
+  </div>
+  {% endfor %}
+  <button>Save settings</button>
+</form>
+{% endif %}
+
+{% if bot.service %}
+<h2>Log</h2>
+<pre id="log" data-live tabindex="0">{% for line in bot.service.lines %}{{ line }}
+{% else %}The log is empty. It starts when the service does.{% endfor %}</pre>
+{% endif %}
+{% endblock %}

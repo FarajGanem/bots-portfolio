@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import sys
+import uuid
 from pathlib import Path
 
 from .config import Business, load_env_file
@@ -13,6 +15,7 @@ from .desk import SupportDesk
 from .engines import ClaudeEngine, Engine, OfflineEngine
 from .evaluate import evaluate
 from .knowledge import KnowledgeBase
+from .status import TEST_CHAT, summary
 from .store import Store
 
 
@@ -58,6 +61,31 @@ def chat(desk: SupportDesk) -> None:
         print()
 
 
+def ask(desk: SupportDesk, question: str) -> None:
+    """Answer one question like a customer's, in a conversation of its own."""
+    outcome = desk.handle(f"{TEST_CHAT}{uuid.uuid4().hex[:12]}", question)
+    print(outcome.customer_text)
+    if outcome.ticket:
+        print(f"\nTicket #{outcome.ticket.id}: {outcome.ticket.reason}")
+
+
+def close(database: str, number: int) -> None:
+    store = Store(database)
+    if store.close_ticket(number):
+        print(f"Ticket #{number} is closed. The bot answers this customer again.")
+    else:
+        sys.exit(f"There is no open ticket #{number}.")
+
+
+def print_status(found: dict, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(found))
+        return
+    print(", ".join(f"{c['value']} {c['label']}" for c in found["counts"]))
+    for item in found["attention"]:
+        print(f"- {item['title']}\n  {item['detail']}")
+
+
 def run_telegram(desk: SupportDesk) -> None:
     from .telegram_app import TelegramFrontend
 
@@ -80,12 +108,29 @@ def main() -> None:
     commands.add_parser("telegram", help="run the Telegram bot")
     test = commands.add_parser("eval", help="measure accuracy on a question file")
     test.add_argument("file", type=Path, nargs="?", default="sample-data/eval/held_out.jsonl")
+    one = commands.add_parser("ask", help="answer one question and keep it in the database")
+    one.add_argument("question")
+    done = commands.add_parser("close", help="close a ticket without telling the customer")
+    done.add_argument("ticket", type=int)
+    state = commands.add_parser("status", help="show open tickets")
+    state.add_argument("--json", action="store_true", help="print it for the control center")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     load_env_file()
+    database = os.environ.get("DATABASE_FILE", "support-bot.db")
+    if args.command == "status":
+        offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+        print_status(summary(Path(database), "offline" if offline else "claude"), args.json)
+        return
+    if args.command == "close":
+        close(database, args.ticket)
+        return
     if args.command == "telegram":
-        run_telegram(build_desk(os.environ.get("DATABASE_FILE", "support-bot.db"), args.offline))
+        run_telegram(build_desk(database, args.offline))
+        return
+    if args.command == "ask":
+        ask(build_desk(database, args.offline), args.question)
         return
     desk = build_desk(":memory:", args.offline)
     if args.command == "chat":

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "parts.html" import run_state %}
+{% block title %}Activity{% endblock %}
+{% block content %}
+<h1>Activity</h1>
+<div id="activity" data-live>
+<h2>Tasks</h2>
+<div class="card scroll"><table><tr><th>Bot</th><th>Task</th><th>Result</th><th>Started</th></tr>
+{% for run in runs %}{% set bot = center.bots.get(run.bot) %}
+<tr><td>{{ bot.manifest.title if bot else run.bot }}</td><td>{% if bot %}<a href="/runs/{{ run.id }}">{{ bot.manifest.task(run.task).label if bot.manifest.task(run.task) else run.task }}</a>{% else %}{{ run.task }}{% endif %}</td><td>{{ run_state(run) }}</td><td class="muted">{{ run.started_at | ago }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No task has run yet.</td></tr>{% endfor %}
+</table></div>
+<h2>Services</h2>
+<div class="card scroll"><table><tr><th>Bot</th><th>What happened</th><th>When</th></tr>
+{% for event in events %}<tr><td>{{ center.bots[event.bot].manifest.title if event.bot in center.bots else "All bots" }}</td><td>{{ event.text }}</td><td class="muted">{{ event.at | ago }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No service has started yet.</td></tr>{% endfor %}
+</table></div>
+</div>
+{% endblock %}
