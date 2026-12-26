@@ -31,7 +31,7 @@ flowchart LR
 You need Python 3.11 or later. No keys are needed for the offline mode.
 
 ```bash
-git clone https://github.com/devilgan/bots-portfolio.git
+git clone https://github.com/FarajGanem/bots-portfolio.git
 cd bots-portfolio/meeting-bot
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .

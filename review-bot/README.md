@@ -35,7 +35,7 @@ flowchart LR
 You need Python 3.11 or later. No API key is needed for the fixed rules.
 
 ```bash
-git clone https://github.com/devilgan/bots-portfolio.git
+git clone https://github.com/FarajGanem/bots-portfolio.git
 cd bots-portfolio/review-bot
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .
@@ -58,7 +58,7 @@ Results of the fixed rules on [13 small changes](sample-data/held_out.toml), wri
 
 The rules miss everything that needs understanding, such as a changed permission check or a payment that is charged twice. That is Claude's part of the job. Run over all 82 Python files that were in this repository, the rules gave one comment. It points at a query built from fixed text inside the program, so it was not a real problem.
 
-**What has been tested, and what has not.** 82 automated tests cover diffs made by real Git, all rules, repeated reviews, forged markers and refused comments. The bot also ran live on GitHub, with the fixed rules only: on [this demo pull request](https://github.com/devilgan/bots-portfolio/pull/8) it commented on all four planted problems. Claude's part runs through the official SDK with simulated responses. Accuracy with the live Claude model has not been measured yet, so no figure is given here.
+**What has been tested, and what has not.** 82 automated tests cover diffs made by real Git, all rules, repeated reviews, forged markers and refused comments. The bot also ran live on GitHub, with the fixed rules only: on [this demo pull request](https://github.com/FarajGanem/bots-portfolio/pull/8) it commented on all four planted problems. Claude's part runs through the official SDK with simulated responses. Accuracy with the live Claude model has not been measured yet, so no figure is given here.
 
 ```bash
 pip install -e ".[dev]"

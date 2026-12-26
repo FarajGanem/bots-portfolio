@@ -24,7 +24,7 @@ jobs:
     if: contains(github.event.pull_request.labels.*.name, 'ai-review')
     runs-on: ubuntu-latest
     steps:
-      - uses: devilgan/bots-portfolio/review-bot@main
+      - uses: FarajGanem/bots-portfolio/review-bot@main
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
