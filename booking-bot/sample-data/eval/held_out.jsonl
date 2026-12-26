@@ -1,0 +1,20 @@
+{"now": "2026-11-04T10:00", "text": "Hi! Could I get my hair cut on Friday afternoon?", "action": "book", "service": "haircut", "days": ["2026-11-06"], "from": "12:00", "to": "16:59"}
+{"now": "2026-11-04T10:00", "text": "any chance of a colour next Tuesday at 10", "action": "book", "service": "colour", "days": ["2026-11-10"], "from": "10:00", "to": "10:00"}
+{"now": "2026-11-04T10:00", "text": "My roots are showing badly, can Iris sort that out before my sister's wedding on the 14th?", "action": "book", "service": "colour", "days": ["2026-11-05..2026-11-13"]}
+{"now": "2026-11-04T10:00", "text": "beard trim tomorrow after 5pm please", "action": "book", "service": "beard", "days": ["2026-11-05"], "from": "17:00", "to": "23:59"}
+{"now": "2026-11-04T10:00", "text": "I work until six every day so only evenings, whenever you have space for a haircut", "action": "book", "service": "haircut", "days": [], "from": "18:00", "to": "23:59"}
+{"now": "2026-11-04T10:00", "text": "Haircut for my son, Wednesday or Friday, not before 3", "action": "book", "service": "haircut", "days": ["2026-11-11", "2026-11-06"], "from": "15:00", "to": "23:59"}
+{"now": "2026-11-04T10:00", "text": "Something came up, I won't be able to come after all. Sorry!", "action": "cancel"}
+{"now": "2026-11-04T10:00", "text": "Please cancel my appointment", "action": "cancel"}
+{"now": "2026-11-04T10:00", "text": "Can we move my appointment to next Thursday evening?", "action": "move", "service": "haircut", "days": ["2026-11-12"], "from": "17:00", "to": "23:59"}
+{"now": "2026-11-04T10:00", "text": "I'm running late from Rotterdam that day, could we make it Friday instead of Saturday?", "action": "move", "service": "haircut", "days": ["2026-11-06"], "has_appointment": true}
+{"now": "2026-11-04T10:00", "text": "Do you sell gift cards?", "action": "person"}
+{"now": "2026-11-04T10:00", "text": "My scalp has been burning since the colour last week", "action": "person"}
+{"now": "2026-11-04T10:00", "text": "highlights in the week of 16 November, mornings only", "action": "book", "service": "colour", "days": ["2026-11-16..2026-11-22"], "from": "00:00", "to": "11:59"}
+{"now": "2026-11-04T10:00", "text": "wash, cut and blow dry on saturday between 10 and 12", "action": "book", "service": "haircut", "days": ["2026-11-07"], "from": "10:00", "to": "12:00"}
+{"now": "2026-11-04T10:00", "text": "Thanks so much, see you then!", "action": "talk"}
+{"now": "2026-11-04T10:00", "text": "Is there anything free today?", "action": "talk"}
+{"now": "2026-11-04T10:00", "text": "Kan ik morgen om drie uur mijn haar laten knippen?", "action": "book", "service": "haircut", "days": ["2026-11-05"], "from": "15:00", "to": "15:00"}
+{"now": "2026-11-04T10:00", "text": "I need a shave on the 12th of November around 2pm", "action": "book", "service": "beard", "days": ["2026-11-12"], "from": "13:00", "to": "15:00"}
+{"now": "2026-11-04T10:00", "text": "could you squeeze me in for a trim in two weeks, any day except Monday", "action": "book", "service": "haircut", "days": ["2026-11-17..2026-11-22"]}
+{"now": "2026-11-04T10:00", "text": "What time is my appointment?", "action": "talk", "has_appointment": true}

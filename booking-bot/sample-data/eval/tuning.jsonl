@@ -1,0 +1,10 @@
+{"now": "2026-11-04T10:00", "text": "I want a haircut on Friday", "action": "book", "service": "haircut", "days": ["2026-11-06"]}
+{"now": "2026-11-04T10:00", "text": "Can I book a beard trim tomorrow morning?", "action": "book", "service": "beard", "days": ["2026-11-05"], "from": "00:00", "to": "11:59"}
+{"now": "2026-11-04T10:00", "text": "Colour next week please", "action": "book", "service": "colour", "days": ["2026-11-09..2026-11-15"]}
+{"now": "2026-11-04T10:00", "text": "haircut 12 november 14:30", "action": "book", "service": "haircut", "days": ["2026-11-12"], "from": "14:30", "to": "14:30"}
+{"now": "2026-11-04T10:00", "text": "I need to cancel", "action": "cancel"}
+{"now": "2026-11-04T10:00", "text": "Can I move my appointment to Tuesday after 3?", "action": "move", "service": "haircut", "days": ["2026-11-10"], "from": "15:00", "to": "23:59"}
+{"now": "2026-11-04T10:00", "text": "Hello!", "action": "talk"}
+{"now": "2026-11-04T10:00", "text": "Where can I park?", "action": "person"}
+{"now": "2026-11-04T10:00", "text": "A haircut this weekend", "action": "book", "service": "haircut", "days": ["2026-11-07..2026-11-08"]}
+{"now": "2026-11-04T10:00", "text": "haircut before 11am on Tuesday", "action": "book", "service": "haircut", "days": ["2026-11-10"], "from": "00:00", "to": "10:59"}
