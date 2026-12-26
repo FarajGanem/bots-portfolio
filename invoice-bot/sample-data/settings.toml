@@ -1,0 +1,7 @@
+# Everything here is invented. Replace it with your own company's values.
+company = "Harbor & Pine"            # the customer named on the invoices
+suppliers_file = "suppliers.csv"     # next to this file
+approval_limit = 5000                # totals above this need approval
+tax_rates = [0, 5, 20]               # usual tax rates in percent
+max_age_days = 180                   # older invoices are flagged
+day_first = true                     # 03/04/2026 means 3 April

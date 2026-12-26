@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bot: [support-bot]
+        bot: [support-bot, invoice-bot]
         python: ["3.11", "3.13"]
     defaults:
       run:
@@ -27,6 +27,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - name: Install Tesseract
+        if: matrix.bot == 'invoice-bot'
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: ruff format --check .
