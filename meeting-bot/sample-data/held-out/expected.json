@@ -1,0 +1,82 @@
+{
+  "2026-12-09-hiring.txt": {
+    "date": "2026-12-09",
+    "tasks": [
+      {
+        "words": [
+          "phon"
+        ],
+        "owner": "Theo Marsh",
+        "due": "2026-12-11"
+      },
+      {
+        "words": [
+          "notice period"
+        ],
+        "owner": "Isla Novak",
+        "due": "2026-12-15"
+      },
+      {
+        "words": [
+          "interviews"
+        ],
+        "owner": "Grace Lin",
+        "due": "2026-12-16"
+      },
+      {
+        "words": [
+          "ad"
+        ],
+        "owner": "Isla Novak",
+        "due": "2026-12-09"
+      }
+    ]
+  },
+  "2026-12-10-website.vtt": {
+    "date": "2026-12-10",
+    "tasks": [
+      {
+        "words": [
+          "look"
+        ],
+        "owner": "Bea Lindqvist",
+        "due": "2026-12-10"
+      },
+      {
+        "words": [
+          "returns"
+        ],
+        "owner": "Carla Mota",
+        "due": null
+      },
+      {
+        "words": [
+          "archive"
+        ],
+        "owner": "",
+        "due": null
+      },
+      {
+        "words": [
+          "redirects"
+        ],
+        "owner": "Bea Lindqvist",
+        "due": null
+      },
+      {
+        "words": [
+          "numbers"
+        ],
+        "owner": "Carla Mota",
+        "due": "2026-12-11"
+      },
+      {
+        "words": [
+          "supplier"
+        ],
+        "owner": "",
+        "due": null
+      }
+    ]
+  }
+}
