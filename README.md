@@ -2,7 +2,7 @@
 
 Working bots that take over routine office tasks. Each one solves a clear business problem, runs in a few minutes on invented sample data, and comes with automated tests and a user guide that states its limits.
 
-[![Tests](https://github.com/devilgan/bots-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/devilgan/bots-portfolio/actions/workflows/tests.yml)
+[![Tests](https://github.com/FarajGanem/bots-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/FarajGanem/bots-portfolio/actions/workflows/tests.yml)
 
 | Bot | What it does | What you get |
 |---|---|---|

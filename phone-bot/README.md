@@ -35,7 +35,7 @@ flowchart LR
 You need Python 3.11 or later. No phone number and no API key are needed.
 
 ```bash
-git clone https://github.com/devilgan/bots-portfolio.git
+git clone https://github.com/FarajGanem/bots-portfolio.git
 cd bots-portfolio/phone-bot
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e .
