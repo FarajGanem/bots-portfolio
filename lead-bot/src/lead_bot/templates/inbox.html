@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<p>
+  {% if owner %}<a href="/">Everyone</a>{% else %}<b>Everyone</b>{% endif %}
+  {% for name in owners %} · {% if name == owner %}<b>{{ name }}</b>{% else %}<a href="/?owner={{ name | urlencode }}">{{ name }}</a>{% endif %}{% endfor %}
+</p>
+<div class="card">
+<table>
+  <tr><th>Priority</th><th>Lead</th><th>Owner</th><th class="wide">Waiting</th></tr>
+  {% for row in rows %}
+  <tr {% if row.status == "done" %}class="done"{% endif %}>
+    {% if row.decision %}
+    <td><span class="tier {{ row.decision.tier.split()[0] }}">{{ row.decision.tier | capitalize }}</span>
+      <div class="muted">{{ row.decision.score }} points</div></td>
+    {% else %}
+    <td><span class="tier not">Reading</span></td>
+    {% endif %}
+    <td><a href="/leads/{{ row.number }}">{{ row.lead.name }}{% if row.lead.company %}, {{ row.lead.company }}{% endif %}</a>
+      <div class="muted">{{ row.decision.signals.summary if row.decision else "" }}</div></td>
+    <td>{{ row.decision.owner if row.decision else "" }}</td>
+    {% set minutes = waited(row) %}
+    <td class="wide">{% if row.status == "done" %}Answered{% elif row.decision and row.decision.tier == "hot" and minutes > late_after %}<span class="late">{{ minutes }} min, late</span>{% elif minutes < 120 %}{{ minutes }} min{% elif minutes < 2880 %}{{ minutes // 60 }} hours{% else %}{{ minutes // 1440 }} days{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No leads yet. They appear here when your form sends one.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
