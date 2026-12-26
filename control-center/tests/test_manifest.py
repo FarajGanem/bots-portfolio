@@ -27,7 +27,7 @@ def test_reads_a_valid_file(bot_folder):
         ("{text}", "{txet}", "unknown values: txet"),
         ('id = "read"', 'id = "echo"', "task defined twice: echo"),
         ('folder = "inbox"', 'folder = "../../etc"', "must stay in the data folder"),
-        ('name = "MODEL"', 'name = "ANTHROPIC_API_KEY"', "set by the control center"),
+        ("DATABASE_FILE =", "ANTHROPIC_API_KEY =", "set by the control center"),
         ('title = "Fake bot"', 'title = "Fake bot"\ntypo = 1', "typo"),
         ("[service]", "[service", "bot.toml"),
     ],
@@ -36,6 +36,11 @@ def test_explains_what_is_wrong(bot_folder, old, new, message):
     change(bot_folder, old, new)
     with pytest.raises(ManifestError, match=message):
         read_manifest(bot_folder)
+
+
+def test_a_field_for_the_claude_key_is_left_out(bot_folder):
+    change(bot_folder, 'name = "TOKEN"', 'name = "ANTHROPIC_API_KEY"')
+    assert [s.name for s in read_manifest(bot_folder).settings] == ["MODEL"]
 
 
 def test_one_broken_bot_does_not_hide_the_others(bot_folder):

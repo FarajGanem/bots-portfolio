@@ -68,4 +68,5 @@ meeting-bot --offline eval sample-data/held-out
 | `src/meeting_bot/dates.py` | Turns spoken deadlines into dates |
 | `src/meeting_bot/output.py` | Markdown, CSV and calendar files |
 | `src/meeting_bot/evaluate.py` | Accuracy report |
+| `src/meeting_bot/status.py`, `bot.toml` | Connection to the [control center](../control-center/) |
 | `sample-data/` | Invented meetings with the tasks a person would list |

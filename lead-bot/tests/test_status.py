@@ -18,7 +18,13 @@ def test_hot_leads_wait_until_they_are_answered(tmp_path, settings):
     path = tmp_path / "leads.db"
     store = Store(path)
     store.add(make_lead(id="1", message=HOT))
-    store.add(make_lead(id="2", email="job@mail.example", message="I am looking for a job."))
+    store.add(
+        make_lead(
+            id="2",
+            email="job@mail.example",
+            message="Please find my CV attached. I would like to apply for a job.",
+        )
+    )
     LeadOffice(settings, OfflineReader(settings), store).process_waiting()
     found = summary(path, "offline")
     assert found["counts"][0] == {"label": "hot", "value": 1}
