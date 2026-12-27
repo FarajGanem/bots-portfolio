@@ -10,6 +10,8 @@ Receives leads from a website form, scores them with rules you can read, assigns
 
 The best lead of the week can sit in a shared mailbox behind ten sales pitches and a job application. By the time someone reads it, the customer has called a competitor. This bot puts the promising leads on top within seconds and tells the salesperson why.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid

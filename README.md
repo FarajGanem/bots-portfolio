@@ -14,6 +14,8 @@ Working bots that take over routine office tasks. Each one solves a clear busine
 | [Code review bot](review-bot/) | Reads pull requests on GitHub and tries to disprove its own findings | Comments on the exact line, with a fix when there is one |
 | [Phone bot](phone-bot/) | Answers the phone, takes messages and spots urgent calls | Messages with a number the caller confirmed, and urgent callers connected to a person |
 
+Each bot has a product brief with the problem, the users, the decisions and their price, and the measures of success: [support](support-bot/PRODUCT_BRIEF.md), [invoice](invoice-bot/PRODUCT_BRIEF.md), [lead](lead-bot/PRODUCT_BRIEF.md), [meeting](meeting-bot/PRODUCT_BRIEF.md), [booking](booking-bot/PRODUCT_BRIEF.md), [code review](review-bot/PRODUCT_BRIEF.md) and [phone](phone-bot/PRODUCT_BRIEF.md).
+
 ## One place to manage them
 
 The [control center](control-center/) runs all the bots from one page. It collects everything that needs a person, restarts bots that crash, keeps the Claude API key in one place and enforces a monthly budget. [Any bot can be connected](control-center/CONNECTING.md) with a small file and a status command.
