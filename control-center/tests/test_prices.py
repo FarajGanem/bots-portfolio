@@ -23,6 +23,7 @@ def test_every_kind_of_token():
         ("claude-haiku-5-5", {"input_tokens": 100_000}, 10_000),
         ("claude-haiku-5-5", {"input_tokens": 1, "cache_read_input_tokens": 100_000}, 5000),
         ("claude-haiku-4-5-20251001", {"output_tokens": 1000}, 5000),
+        ("anthropic/claude-opus-5.6", {"output_tokens": 1000}, 20_000),
         ("claude-new-model-9", {"output_tokens": 1000}, 50_000),
         ("claude-opus-5-9", {"output_tokens": 1000}, 50_000),
         ("claude-opus-5-5", {"output_tokens": 1000, "speed": "fast"}, 40_000),

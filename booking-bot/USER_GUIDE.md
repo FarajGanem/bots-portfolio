@@ -5,7 +5,7 @@
 ## Set it up for your business
 
 1. **Copy `sample-data/settings.toml`** and change the services, prices, team, opening hours and rules. Under `facts`, write what the bot may tell customers.
-2. **Create a Telegram bot** with [@BotFather](https://t.me/BotFather) and copy `.env.example` to `.env`. Fill in `TELEGRAM_BOT_TOKEN`, `ANTHROPIC_API_KEY` and `BOOKING_BOT_SETTINGS`.
+2. **Create a Telegram bot** with [@BotFather](https://t.me/BotFather) and copy `.env.example` to `.env`. Fill in `TELEGRAM_BOT_TOKEN`, `ANTHROPIC_API_KEY` and `BOOKING_BOT_SETTINGS`. An OpenRouter key works too, as `OPENROUTER_API_KEY`.
 3. **Start it:**
 
 ```bash

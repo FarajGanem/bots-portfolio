@@ -7,7 +7,7 @@
 ## התאמה לעסק שלך
 
 1. **מעתיקים את `sample-data/settings.toml`** ועורכים שירותים, מחירים, צוות, שעות פתיחה וכללים. תחת `facts` כותבים מה מותר לבוט לספר ללקוחות.
-2. **יוצרים בוט בטלגרם** דרך [@BotFather](https://t.me/BotFather) ומעתיקים את `.env.example` ל-`.env`. ממלאים את `TELEGRAM_BOT_TOKEN`, `ANTHROPIC_API_KEY` ו-`BOOKING_BOT_SETTINGS`.
+2. **יוצרים בוט בטלגרם** דרך [@BotFather](https://t.me/BotFather) ומעתיקים את `.env.example` ל-`.env`. ממלאים את `TELEGRAM_BOT_TOKEN`, `ANTHROPIC_API_KEY` ו-`BOOKING_BOT_SETTINGS`. אפשר גם מפתח של OpenRouter, בשם `OPENROUTER_API_KEY`.
 3. **מפעילים:**
 
 <div dir="ltr">

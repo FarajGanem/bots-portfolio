@@ -9,6 +9,7 @@ from typing import Literal
 import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
+from .connection import connect, prepare
 from .diff import FileDiff
 from .findings import Finding, is_near_a_change, locate, plain, usable_suggestion
 from .rules import mask
@@ -116,7 +117,7 @@ class ClaudeReviewer:
         model: str = "claude-opus-5-6",
         effort: str = "high",
     ):
-        self.client = client or anthropic.Anthropic(timeout=600.0)
+        self.client = client or connect(timeout=600.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -204,12 +205,8 @@ class ClaudeReviewer:
             "output_config": {"effort": self.effort},
             "output_format": shape,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
         try:
-            with self.client.beta.messages.stream(**request) as stream:
+            with self.client.beta.messages.stream(**prepare(self.client, request)) as stream:
                 response = stream.get_final_message()
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
             raise ReviewError("the Claude API rejected the key") from error

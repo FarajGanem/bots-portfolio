@@ -31,8 +31,8 @@
 <h2>Key and limits</h2>
 <form class="card" method="post" action="/claude" autocomplete="off">
   <div class="field">
-    <label for="api_key">Claude API key</label>
-    <input type="password" id="api_key" name="api_key" autocomplete="new-password" placeholder="{{ 'Saved. Type to replace it.' if source else ('Taken from ANTHROPIC_API_KEY' if center.api_key() else 'Not set. Bots run in offline mode.') }}">
+    <label for="api_key">Claude API key or OpenRouter key</label>
+    <input type="password" id="api_key" name="api_key" autocomplete="new-password" placeholder="{{ 'Saved. Type to replace it.' if source else ('Taken from the environment' if center.api_key() else 'Not set. Bots run in offline mode.') }}">
     {% if source %}<label class="check"><input type="checkbox" name="clear_key"> Remove the saved key</label>{% endif %}
     <div class="muted">{% if center.offline %}The control center was started with --offline, so no key is used.{% else %}Stored in a file on this computer that only your user account can read. Bots never see it.{% endif %}</div>
   </div>

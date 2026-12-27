@@ -8,7 +8,7 @@
 2. **Edit `business.toml`.** Set the business name, the team's hours and the words that must always go to a person.
 3. **Create the Telegram bot.** Message [@BotFather](https://t.me/BotFather), send `/newbot` and put the token in `.env` as `TELEGRAM_BOT_TOKEN`.
 4. **Connect the team.** Create a Telegram group, add the bot, send `/id` there and put the number in `.env` as `AGENT_CHAT_ID`.
-5. **Add a Claude API key** to `.env` as `ANTHROPIC_API_KEY`.
+5. **Add a Claude API key** to `.env` as `ANTHROPIC_API_KEY`. An OpenRouter key works too, as `OPENROUTER_API_KEY`.
 6. **Point to your files** with `KNOWLEDGE_DIR` and `BUSINESS_FILE` in `.env`, then run `support-bot telegram`.
 
 Restart the bot after changing documents or settings.

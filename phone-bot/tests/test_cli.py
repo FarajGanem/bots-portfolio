@@ -9,7 +9,8 @@ from phone_bot.store import Store
 
 @pytest.fixture
 def run(monkeypatch, capsys, tmp_path):
-    for name in ("ANTHROPIC_API_KEY", "TWILIO_AUTH_TOKEN", "PUBLIC_URL", "TRANSFER_NUMBER"):
+    keys = ("ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "TWILIO_AUTH_TOKEN")
+    for name in (*keys, "PUBLIC_URL", "TRANSFER_NUMBER"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(cli, "load_env_file", lambda: None)
 

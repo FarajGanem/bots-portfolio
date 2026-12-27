@@ -5,7 +5,7 @@
 ## Set it up for your company
 
 1. **Copy `sample-data/settings.toml`** and edit your products, countries, salespeople, points and limits. Write the facts a reply may mention under `facts`. Drafts written by Claude may not state other numbers.
-2. **Fill in `.env`** with `LEAD_BOT_SECRET`, `DASHBOARD_PASSWORD` and `ANTHROPIC_API_KEY`.
+2. **Fill in `.env`** with `LEAD_BOT_SECRET`, `DASHBOARD_PASSWORD` and `ANTHROPIC_API_KEY`. An OpenRouter key works too, as `OPENROUTER_API_KEY`.
 3. **Start it:**
 
 ```bash

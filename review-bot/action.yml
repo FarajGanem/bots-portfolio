@@ -5,6 +5,9 @@ inputs:
   anthropic-api-key:
     description: Claude API key. Without it only the fixed rules run.
     default: ""
+  openrouter-api-key:
+    description: OpenRouter key, used instead when there is no Claude API key
+    default: ""
   github-token:
     description: Token that posts the review
     default: ${{ github.token }}
@@ -37,6 +40,7 @@ runs:
       working-directory: ${{ runner.temp }}
       env:
         ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
         REVIEW_BOT_MODEL: ${{ inputs.model }}
         MAX_COMMENTS: ${{ inputs.max-comments }}

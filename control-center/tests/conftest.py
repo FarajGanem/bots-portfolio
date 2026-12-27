@@ -70,7 +70,7 @@ if args[0] == "status":
 elif args[0] == "echo":
     print(json.dumps(sys.argv[1:]))
     print(json.dumps({{k: v for k, v in os.environ.items()
-        if k.startswith(("ANTHROPIC", "TOKEN", "DATABASE", "NO_PROXY"))}}))
+        if k.startswith(("ANTHROPIC", "OPENROUTER", "TOKEN", "DATABASE", "NO_PROXY"))}}))
 elif args[0] == "read":
     names = sorted(p.name for p in pathlib.Path(args[1]).iterdir())
     pathlib.Path(args[2], "list.txt").write_text(" ".join(names))
@@ -109,7 +109,7 @@ def wait_for(condition, seconds=10):
 
 @pytest.fixture(autouse=True)
 def no_real_key(monkeypatch):
-    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"):
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(name, raising=False)
 
 

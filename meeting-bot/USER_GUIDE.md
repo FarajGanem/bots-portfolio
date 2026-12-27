@@ -4,7 +4,7 @@
 
 ## Set it up
 
-Add your Claude API key to `.env` as `ANTHROPIC_API_KEY`. Nothing else is needed.
+Add your Claude API key to `.env` as `ANTHROPIC_API_KEY`. An OpenRouter key works too, as `OPENROUTER_API_KEY`. Nothing else is needed.
 
 ## Write the minutes
 

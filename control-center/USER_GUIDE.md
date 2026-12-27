@@ -6,7 +6,7 @@
 
 1. **Install.** Follow "Try it" in the [README](README.md). `control-center setup` installs every bot.
 2. **Start** with `control-center start` and open http://127.0.0.1:8700. Keep the terminal window open.
-3. **Add your Claude API key** under **Claude and costs**, and set a monthly budget. It starts at $10. Without a key, all bots run in offline mode.
+3. **Add your Claude API key or OpenRouter key** under **Claude and costs**, and set a monthly budget. It starts at $10. Without a key, all bots run in offline mode.
 4. **Fill in each bot's settings** on its page. A bot marked **Needs setup** is missing something, such as the Telegram token.
 5. **Use your own files.** The bots start with the sample companies. Under Settings, enter the path of your own settings file or documents. A path is read from the bot's folder unless it is complete, such as `/home/me/shop/settings.toml`.
 

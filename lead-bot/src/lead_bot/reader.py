@@ -13,6 +13,7 @@ import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
 from .config import Settings
+from .connection import connect, prepare
 from .models import Kind, LeadIn, Signals
 
 log = logging.getLogger(__name__)
@@ -205,7 +206,7 @@ class ClaudeReader:
         effort: str = "medium",
     ):
         self.settings = settings
-        self.client = client or anthropic.Anthropic(timeout=60.0)
+        self.client = client or connect(timeout=60.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -231,12 +232,8 @@ class ClaudeReader:
             "output_config": {"effort": self.effort},
             "output_format": ModelReading,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
         try:
-            response = self.client.beta.messages.parse(**request)
+            response = self.client.beta.messages.parse(**prepare(self.client, request))
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
             log.error("The Claude API rejected the key: %s", error)
             return self.offline.read(lead, today)

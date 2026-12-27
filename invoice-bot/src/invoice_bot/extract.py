@@ -20,6 +20,7 @@ from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
 from .config import Settings
+from .connection import connect, prepare
 from .models import Invoice, Line, to_decimal
 from .text_parser import parse_invoice, parse_number
 
@@ -175,7 +176,7 @@ class ClaudeExtractor:
         effort: str = "medium",
     ):
         self.settings = settings
-        self.client = client or anthropic.Anthropic(timeout=180.0)
+        self.client = client or connect(timeout=180.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -214,12 +215,8 @@ class ClaudeExtractor:
             "output_config": {"effort": self.effort},
             "output_format": PrintedInvoice,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
         try:
-            response = self.client.beta.messages.parse(**request)
+            response = self.client.beta.messages.parse(**prepare(self.client, request))
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
             raise ExtractionError("the Claude API rejected the key") from error
         except anthropic.APIStatusError as error:

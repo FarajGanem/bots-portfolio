@@ -18,6 +18,7 @@ import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
 from .config import Settings, has_word
+from .connection import connect, prepare
 from .numbers import find_number
 
 log = logging.getLogger(__name__)
@@ -270,7 +271,7 @@ class ClaudeEngine:
         timeout: float = 12.0,
     ):
         self.settings = settings
-        self.client = client or anthropic.AsyncAnthropic(max_retries=0)
+        self.client = client or connect(anthropic.AsyncAnthropic, max_retries=0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -305,11 +306,7 @@ class ClaudeEngine:
             "tools": tools,
             "output_config": {"effort": self.effort},
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
-        return request
+        return prepare(self.client, request)
 
     async def reply(self, talk: Talk) -> AsyncIterator[str | Action]:
         waiting = ""

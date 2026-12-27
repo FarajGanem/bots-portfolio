@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from .config import Settings, load_env_file
+from .connection import has_key
 from .desk import Desk, Reply
 from .engines import ClaudeEngine, OfflineEngine
 from .evaluate import evaluate
@@ -18,7 +19,7 @@ from .store import Store
 
 
 def uses_claude(args) -> bool:
-    return not args.offline and bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return not args.offline and has_key()
 
 
 def make_engine(settings: Settings, args):

@@ -12,6 +12,7 @@ from anthropic import beta_tool
 from anthropic.lib.tools import ToolError
 
 from .config import Settings
+from .connection import connect, prepare
 from .desk import CalendarDown, Problem, Slot, Toolbox
 from .when import read
 
@@ -239,7 +240,7 @@ class ClaudeEngine:
         effort: str = "medium",
     ):
         self.settings = settings
-        self.client = client or anthropic.Anthropic(timeout=60.0)
+        self.client = client or connect(timeout=60.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -362,12 +363,9 @@ class ClaudeEngine:
             "output_config": {"effort": self.effort},
             "thread": False,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
         try:
-            final = self.client.beta.messages.tool_runner(**request).until_done()
+            runner = self.client.beta.messages.tool_runner(**prepare(self.client, request))
+            final = runner.until_done()
         except (anthropic.APIStatusError, anthropic.APIConnectionError) as error:
             log.error("The Claude API is unavailable, using offline patterns: %s", error)
             tools.session.clear()
