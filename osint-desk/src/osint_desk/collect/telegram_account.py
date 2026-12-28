@@ -28,12 +28,13 @@ def credentials() -> tuple[int, str]:
 
 
 def make_client(session: Path):
+    number, secret = credentials()
     try:
         from telethon import TelegramClient
     except ImportError as error:
         raise FetchError(MISSING) from error
     session.parent.mkdir(parents=True, exist_ok=True)
-    return TelegramClient(str(session), *credentials(), receive_updates=False)
+    return TelegramClient(str(session), number, secret, receive_updates=False)
 
 
 def login(session: Path) -> str:
