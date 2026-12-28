@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New task</h1>
+<form method="post" action="/tasks">
+  {% if mode == "offline" %}<p class="muted" style="margin:0">No OpenRouter key is set. The report will list matching passages without an assessment.</p>{% endif %}
+  <label>What do you want to know?
+    <textarea name="task" dir="auto" required minlength="5" maxlength="2000" placeholder="Which attacks hit open-source package registries this month, and how did they work?"></textarea></label>
+  <div class="pair">
+    <label>Look back, in days<input type="number" name="days" value="30" min="1" max="365"></label>
+    <label>Report language<select name="language"><option value="en">English</option><option value="he">Hebrew</option></select></label>
+  </div>
+  <label>Public Telegram channels <span class="muted">Names or links, separated by commas</span><input name="channels" placeholder="@channel_name"></label>
+  <details><summary>More options</summary>
+    <label>Extra keywords <span class="muted">Separated by commas</span><input name="keywords" dir="auto"></label>
+    <label>Pages to include <span class="muted">One address per line</span><textarea name="urls"></textarea></label>
+  </details>
+  <button>Start</button>
+</form>
+{% if runs %}
+<h2>Reports</h2>
+<ul class="rows">
+{% for run in runs %}
+  <li><a href="/reports/{{ run.id }}" dir="auto">{{ run.title }}</a><br>
+  <span class="muted">{{ run.started[:16]|replace("T", " ") }} UTC ·
+  {% if run.state == "done" %}{{ run.findings }} {{ "findings" if run.assessed else "passages" }}, {{ run["items"] }} sources{% if run.cost %}, ${{ "%.2f"|format(run.cost) }}{% endif %}{% elif run.state == "failed" %}<span class="failed">Failed</span>{% else %}Running{% endif %}</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

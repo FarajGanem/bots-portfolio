@@ -1,0 +1,117 @@
+"""The data that moves through a report, from the task to the finished pages."""
+
+from __future__ import annotations
+
+import datetime as dt
+from dataclasses import asdict, dataclass, field
+
+
+@dataclass(frozen=True)
+class Task:
+    text: str
+    language: str = "en"  # language of the report: en or he
+    days: int = 30
+    keywords: tuple[str, ...] = ()
+    urls: tuple[str, ...] = ()
+    channels: tuple[str, ...] = ()
+    groups: tuple[str, ...] = ()
+    use_feeds: bool = True
+    use_search: bool = True
+
+    @property
+    def since(self) -> dt.datetime:
+        return dt.datetime.now(dt.UTC) - dt.timedelta(days=self.days)
+
+
+@dataclass
+class Plan:
+    title: str
+    questions: list[str]
+    keywords: list[str]
+    searches: list[str]
+    needed: int = 1  # how many different keywords a text must contain
+
+
+@dataclass
+class Item:
+    """One page, article or message, as it was when it was collected."""
+
+    kind: str  # page, news, telegram, group
+    source: str
+    origin: str  # who published it: a domain or a Telegram chat
+    url: str
+    title: str
+    text: str
+    published: dt.datetime | None
+    reliability: str = "F"
+    excerpt_only: bool = False
+    requested: bool = False  # the person or the search engine pointed at this page
+    collected: dt.datetime = field(default_factory=lambda: dt.datetime.now(dt.UTC))
+    sha256: str = ""
+    score: float = 0.0
+    number: int = 0
+    same_as: int = 0  # number of the item whose text this one repeats
+
+    def as_json(self) -> dict:
+        data = asdict(self)
+        for key in ("published", "collected"):
+            data[key] = data[key].isoformat() if data[key] else None
+        return data
+
+
+@dataclass(frozen=True)
+class Quote:
+    item: int
+    text: str
+
+
+@dataclass
+class Finding:
+    question: int
+    statement: str
+    kind: str  # fact, judgement or excerpt
+    likelihood: str
+    confidence: str
+    reasoning: str
+    evidence: list[Quote]
+    against: list[Quote]
+    credibility: int = 6
+    notes: list[str] = field(default_factory=list)
+    number: int = 0
+
+
+@dataclass
+class Event:
+    date: str
+    text: str
+    quote: Quote
+
+
+@dataclass
+class SummaryPoint:
+    text: str
+    findings: list[int]
+    confidence: str = ""
+
+
+@dataclass
+class Report:
+    task: Task
+    plan: Plan
+    engine: str
+    items: list[Item]
+    findings: list[Finding] = field(default_factory=list)
+    summary: list[SummaryPoint] = field(default_factory=list)
+    events: list[Event] = field(default_factory=list)
+    alternatives: list[str] = field(default_factory=list)
+    gaps: list[str] = field(default_factory=list)
+    indicators: list[str] = field(default_factory=list)
+    limits: list[str] = field(default_factory=list)  # what collection could not reach
+    left_out: int = 0
+    seen: int = 0
+    cost: float = 0.0
+    created: dt.datetime = field(default_factory=lambda: dt.datetime.now(dt.UTC))
+
+    @property
+    def assessed(self) -> bool:
+        return self.engine != "offline"

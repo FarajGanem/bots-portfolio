@@ -1,0 +1,53 @@
+# Connects this program to the control center. See ../control-center/CONNECTING.md.
+contract = 1
+name = "osint-desk"
+title = "OSINT desk"
+description = "Takes a research task, collects open sources and writes an intelligence report."
+command = "osint-desk"
+
+[[settings]]
+name = "OPENROUTER_API_KEY"
+label = "OpenRouter key"
+help = "From openrouter.ai/settings/keys. Without it, reports list passages and no assessment."
+secret = true
+
+[[settings]]
+name = "OSINT_MODEL"
+label = "Model on OpenRouter"
+default = "anthropic/claude-opus-5.6"
+
+[[settings]]
+name = "OSINT_MAX_COST"
+label = "Cost limit for one report, in US dollars"
+default = "2"
+
+[service]
+label = "OSINT desk"
+args = ["--output", "{output}", "serve", "--port", "{port}"]
+port = 8040
+health = "/health"
+page = "/"
+
+[status]
+args = ["--output", "{output}", "status", "--json"]
+
+[[tasks]]
+id = "report"
+label = "Write a report"
+help = "Takes a few minutes. The report appears under Files."
+args = ["--output", "{output}", "report", "{task}", "--language", "{language}", ["--channel", "{channel}"]]
+
+[[tasks.inputs]]
+name = "task"
+label = "What do you want to know?"
+
+[[tasks.inputs]]
+name = "language"
+label = "Report language"
+type = "choice"
+choices = ["en", "he"]
+
+[[tasks.inputs]]
+name = "channel"
+label = "Public Telegram channel"
+required = false

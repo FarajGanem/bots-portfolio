@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="{{ r.task.language }}" dir="{{ t.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{ r.plan.title }}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f4f2; color: #1d2420; font: 16px/1.55 system-ui, "Segoe UI", Arial, sans-serif; }
+  article { max-width: 860px; margin: 28px auto; background: #fff; padding: 48px 56px; border: 1px solid #d9ddd8; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 4px 0 20px; text-wrap: balance; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #1f4d3f; break-after: avoid; }
+  h3 { font-size: 16px; margin: 24px 0 8px; break-after: avoid; }
+  a { color: #1b5e4b; }
+  .type { color: #1b5e4b; font-weight: 600; margin: 0; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 0; font-size: 15px; }
+  dt { color: #59635d; } dd { margin: 0; overflow-wrap: anywhere; }
+  .draft { margin: 20px 0 0; padding: 10px 14px; background: #fbf3dc; font-size: 15px; }
+  .points { padding: 0; margin: 0; list-style: none; }
+  .points li { padding: 10px 0; border-bottom: 1px solid #e6e9e5; font-size: 17px; }
+  .finding { padding: 14px 0 16px; border-bottom: 1px solid #e6e9e5; }
+  .statement { margin: 0 0 6px; font-weight: 600; }
+  .marks { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 8px; font-size: 14px; color: #47514b; }
+  .marks b { color: #1d2420; }
+  .high::before, .moderate::before, .low::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 6px; border: 2px solid #1f4d3f; }
+  .high::before { background: #1f4d3f; } .moderate::before { background: linear-gradient(0deg, #1f4d3f 50%, #fff 50%); }
+  .finding p { margin: 6px 0; }
+  blockquote { margin: 8px 0; padding: 2px 0; padding-inline-start: 14px; border-inline-start: 2px solid #b9c3bc; font-size: 15px; color: #333c37; overflow-wrap: anywhere; break-inside: avoid; }
+  .against blockquote { border-color: #a8481f; }
+  .small { font-size: 14px; color: #59635d; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: start; color: #59635d; font-weight: 600; } th, td { padding: 7px 8px 7px 0; vertical-align: top; border-bottom: 1px solid #e6e9e5; }
+  [dir=rtl] th, [dir=rtl] td { padding: 7px 0 7px 8px; }
+  td { overflow-wrap: anywhere; } td:first-child { white-space: nowrap; } tr { break-inside: avoid; }
+  tr:target { background: #fbf3dc; }
+  @media (max-width: 640px) { article { margin: 0; padding: 24px 18px; border: 0; } }
+  @page { margin: 18mm 16mm; }
+  @media print { body { background: #fff; font-size: 11pt; } article { margin: 0; padding: 0; border: 0; max-width: none; } a { color: inherit; } }
+</style>
+</head>
+<body>
+{% macro cite(n) %}<a href="#s{{ n }}" dir="ltr">[{{ n }}]</a>{% endmacro %}
+{% macro quote(q) %}<blockquote><bdi>“{{ q.text }}”</bdi> {{ cite(q.item) }} <bdi class="small">{{ items[q.item].source }}</bdi></blockquote>{% endmacro %}
+{% macro bullets(title, entries) %}{% if entries %}<h2>{{ title }}</h2><ul>{% for entry in entries %}<li><bdi>{{ entry }}</bdi></li>{% endfor %}</ul>{% endif %}{% endmacro %}
+<article>
+<p class="type">{{ t.report }}</p>
+<h1 dir="auto">{{ r.plan.title }}</h1>
+<dl>
+  <dt>{{ t.task }}</dt><dd dir="auto">{{ r.task.text }}</dd>
+  <dt>{{ t.period }}</dt><dd><bdi dir="ltr">{{ r.task.since.strftime("%Y-%m-%d") }} – {{ r.created.strftime("%Y-%m-%d") }}</bdi></dd>
+  <dt>{{ t.written }}</dt><dd><bdi dir="ltr">{{ r.created.strftime("%Y-%m-%d %H:%M") }} UTC</bdi></dd>
+  <dt>{{ t.basis }}</dt><dd>{{ t.basis_text.format(items=r["items"]|length, origins=origins, seen=r.seen) }}</dd>
+  <dt>{{ t.analysis }}</dt><dd>{% if r.assessed %}<bdi dir="ltr">{{ r.engine }}</bdi>{% else %}{{ t.offline }}{% endif %}</dd>
+</dl>
+{% if r.assessed %}<p class="draft">{{ t.draft }}</p>{% endif %}
+
+{% if r.summary %}
+<h2>{{ t.summary }}</h2>
+<ul class="points">
+{% for point in r.summary %}
+  <li>{{ point.text }} <span class="small">{% for n in point.findings %}<a href="#f{{ n }}">{{ n }}</a>{{ ", " if not loop.last }}{% endfor %} · <span class="{{ point.confidence }}">{{ t.confidence }}: {{ t[point.confidence] }}</span></span></li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<h2>{{ t.findings if r.assessed else t.passages }}</h2>
+{% if not r["items"] %}<p>{{ t.empty }}</p>{% endif %}
+{% for question in r.plan.questions if r["items"] %}
+{% set number = loop.index %}
+{% if r.assessed %}<h3 dir="auto">{{ question }}</h3>{% endif %}
+{% for f in r.findings if f.question == number %}
+<section class="finding" id="f{{ f.number }}">
+  {% if f.kind == "excerpt" %}
+  {{ quote(f.evidence[0]) }}
+  {% else %}
+  <p class="statement">{{ f.number }}. {{ f.statement }}</p>
+  <p class="marks"><span>{{ t[f.kind] }}</span>
+    {% if f.likelihood %}<span>{{ t.likelihood }}: <b>{{ t.terms.get(f.likelihood, f.likelihood) }}</b> <bdi dir="ltr">({{ percent[f.likelihood] }})</bdi></span>{% endif %}
+    <span class="{{ f.confidence }}">{{ t.confidence }}: <b>{{ t[f.confidence] }}</b></span>
+    <span>{{ t.grade }}: <b dir="ltr">{{ grade(f) }}</b></span></p>
+  {% if f.reasoning %}<p>{{ f.reasoning }}</p>{% endif %}
+  {% for q in f.evidence %}{{ quote(q) }}{% endfor %}
+  {% if f.against %}<div class="against"><p class="small">{{ t.against }}</p>{% for q in f.against %}{{ quote(q) }}{% endfor %}</div>{% endif %}
+  {% for n in f.notes %}<p class="small">{{ note(n) }}</p>{% endfor %}
+  {% endif %}
+</section>
+{% else %}<p class="small">{{ t.none }}</p>
+{% endfor %}
+{% endfor %}
+
+{% if r.events %}
+<h2>{{ t.events }}</h2>
+<table><tr><th>{{ t.date }}</th><th>{{ t.event }}</th><th>{{ t.source }}</th></tr>
+{% for e in r.events %}<tr><td>{{ e.date }}</td><td>{{ e.text }}</td><td>{{ cite(e.quote.item) }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{{ bullets(t.alternatives, r.alternatives) }}
+{{ bullets(t.gaps, r.gaps) }}
+{{ bullets(t.indicators, r.indicators) }}
+
+<h2>{{ t.limits }}</h2>
+{% if r.limits %}<ul>{% for entry in r.limits %}<li><bdi>{{ entry }}</bdi></li>{% endfor %}</ul>{% else %}<p>{{ t.limits_none }}</p>{% endif %}
+{% if r.left_out %}<p>{{ t.left_out.format(n=r.left_out) }}</p>{% endif %}
+
+{% if r["items"] %}
+<h2>{{ t.register }}</h2>
+<table><tr><th>#</th><th>{{ t.source }}</th><th>{{ t.published }}</th><th>{{ t.rating }}</th></tr>
+{% for i in r["items"] %}
+<tr id="s{{ i.number }}"><td>{{ i.number }}</td><td>{% if link(i.url) %}<a href="{{ i.url }}" rel="noopener noreferrer nofollow"><bdi>{{ i.title or i.url }}</bdi></a>{% else %}<bdi>{{ i.title }}</bdi>{% endif %}<br><span class="small"><bdi>{{ i.source }}</bdi>{% if i.same_as %} · {{ t.repeats }} {{ cite(i.same_as) }}{% endif %}{% if i.excerpt_only %} · {{ t.extract }}{% endif %}</span></td><td>{{ i.published.strftime("%Y-%m-%d") if i.published else t.undated }}</td><td>{{ i.reliability }}</td></tr>
+{% endfor %}
+</table>
+<h2>{{ t.scales }}</h2>
+<ul class="small">{% for line in t.scale_text %}<li>{{ line }}</li>{% endfor %}</ul>
+{% endif %}
+</article>
+</body>
+</html>

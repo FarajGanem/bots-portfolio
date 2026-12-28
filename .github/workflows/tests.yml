@@ -24,6 +24,7 @@ jobs:
           - booking-bot
           - review-bot
           - phone-bot
+          - osint-desk
         python: ["3.11", "3.13"]
     defaults:
       run:
