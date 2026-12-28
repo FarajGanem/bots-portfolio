@@ -48,19 +48,21 @@ The [user guide](USER_GUIDE.md) ([עברית](USER_GUIDE.he.md)) explains how to
 
 ## Test results
 
-Results of the offline script on [15 labelled calls](sample-data/held_out.jsonl), written before the code by the same author:
+Results on [15 labelled calls](sample-data/held_out.jsonl), written before the code by the same author:
 
-| Offline mode, without Claude | Result |
-|---|---|
-| Connected to a person when needed | 3 of 4 |
-| Message with the right name and number | 4 of 6 |
-| Question answered from the facts | 3 of 4 |
-| Ended politely | 1 of 1 |
-| **All right** | **11 of 15** |
+| 15 calls | Offline script | With Claude |
+|---|---|---|
+| Connected to a person when needed | 3 of 4 | **4 of 4** |
+| Message with the right name and number | 4 of 6 | 5 of 6 |
+| Question answered from the facts | 3 of 4 | 4 of 4 |
+| Ended politely | 1 of 1 | 1 of 1 |
+| **All right** | **11 of 15** | **14 of 15** |
 
-The first run gave 7 of 15. It showed that "No, that's all, thank you" was not understood as a goodbye, and fixing that gave 11, so this is no longer an untouched test. The four remaining mistakes were left in: two spelled or repeated names, "Are you insured?", and **"the pipe has split and it's going everywhere", which was taken as a message instead of an urgent call**. The script only knows the words in your settings file.
+The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. It connected the caller whose pipe "has split and it's going everywhere". In the one miss, it offered to take a message about a boiler service, and the simulated caller, who only knows a few answers, declined.
 
-**What has been tested, and what has not.** 71 automated tests cover the conversation, and run complete calls over a real local web server and WebSocket, including interruptions, silence, forged requests and failed transfers. Claude's part runs through the official SDK with simulated responses. **No real phone call has been made yet**, so speech recognition, voice quality, delay and accuracy with the live Claude model have not been measured.
+The first run of the offline script gave 7 of 15. It showed that "No, that's all, thank you" was not understood as a goodbye, and fixing that gave 11, so this is no longer an untouched test. The four remaining mistakes were left in: two spelled or repeated names, "Are you insured?", and **"the pipe has split and it's going everywhere", which was taken as a message instead of an urgent call**. The script only knows the words in your settings file.
+
+**What has been tested, and what has not.** 76 automated tests cover the conversation, and run complete calls over a real local web server and WebSocket, including interruptions, silence, forged requests and failed transfers. Claude's part runs through the official SDK with simulated responses. **No real phone call has been made yet**, so speech recognition, voice quality and delay have not been measured. The labelled calls above ran with the live model, as text.
 
 ```bash
 pip install -e ".[dev]"

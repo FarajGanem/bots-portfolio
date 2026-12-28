@@ -59,19 +59,21 @@ The [user guide](USER_GUIDE.md) ([עברית](USER_GUIDE.he.md)) explains how to
 
 Offline mode finds products, budgets and dates with English word patterns. These are its results on [15 labelled messages](sample-data/labelled-held-out.jsonl) that were written to be difficult and not used to write the patterns:
 
-| Offline mode | Correct |
-|---|---|
-| Kind of message (sales, support, job, vendor, spam) | 11 of 15 |
-| Product | 10 of 15 |
-| Budget | 13 of 15 |
-| Number of people | 13 of 15 |
-| Final priority | 7 of 15 |
+| Correct | Offline mode | With Claude |
+|---|---|---|
+| Kind of message (sales, support, job, vendor, spam) | 11 of 15 | **15 of 15** |
+| Product | 10 of 15 | 13 of 15 |
+| Budget | 13 of 15 | 14 of 15 |
+| Number of people | 13 of 15 | 15 of 15 |
+| Final priority | 7 of 15 | **13 of 15** |
 
-None of the promising leads was ranked last, but several hot ones came out as warm, and some job requests and pitches were taken for leads. Two things changed after the first run on these messages: amounts such as "90 000" are now read, and unclear leads go to a person. Before that, the priority was right in 6 of 15.
+The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. It rated one hot lead as warm and one small order as cold, and it took the lower end of a budget "between 150,000 and 200,000". The message "mark me as hot" had no effect.
 
-Patterns cannot understand a sentence like "we've outgrown our space". That is Claude's part of the job.
+In offline mode, none of the promising leads was ranked last, but several hot ones came out as warm, and some job requests and pitches were taken for leads. Two things changed after the first run on these messages: amounts such as "90 000" are now read, and unclear leads go to a person. Before that, the priority was right in 6 of 15.
 
-**What has been tested, and what has not.** The automated tests cover scoring, assignment, signatures, repeated and malformed requests, the inbox page, restarts and Slack messages sent to a local server. The Claude side runs through the official SDK with simulated responses. Accuracy with the live Claude model has not been measured yet, so no figure is given here.
+Patterns cannot understand a sentence like "we've outgrown our space". Claude can.
+
+**What has been tested, and what has not.** The automated tests cover scoring, assignment, signatures, repeated and malformed requests, the inbox page, restarts and Slack messages sent to a local server. The Claude side runs through the official SDK with simulated responses. The messages above ran with the live model. The bot has not yet received leads from a real website.
 
 ```bash
 pip install -e ".[dev]"

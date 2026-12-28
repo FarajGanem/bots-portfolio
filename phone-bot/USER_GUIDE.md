@@ -30,7 +30,7 @@ You need a [Twilio](https://www.twilio.com/docs/voice/conversationrelay) account
 | `PUBLIC_URL` | Address of your server, such as `https://phone.example.com` |
 | `DASHBOARD_PASSWORD` | For the messages page. The user name is `office` |
 | `TRANSFER_NUMBER` | Phone of the person on call, with country code |
-| `ANTHROPIC_API_KEY` | For free conversation. Without it the bot follows the script |
+| `ANTHROPIC_API_KEY` | For free conversation. `OPENROUTER_API_KEY` works too. Without either one the bot follows the script |
 | `NOTIFY_WEBHOOK_URL` | Optional Slack webhook that announces each message |
 
 3. Run `phone-bot serve` and forward your HTTPS address to port 8030, including WebSockets.

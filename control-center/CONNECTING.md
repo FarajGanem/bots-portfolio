@@ -106,7 +106,9 @@ When Claude is on, the bot receives `ANTHROPIC_BASE_URL` and a stand-in `ANTHROP
 
 When a budget is used up, requests fail with a 403 `permission_error`. Handle it like any other API error, for example by switching to offline mode.
 
-When Claude is off, the key is empty. A setting named `ANTHROPIC_API_KEY` in `bot.toml` is ignored, because the control center has one place for the key.
+If the saved key is an OpenRouter key, the control center translates each request for OpenRouter. The bot notices no difference.
+
+When Claude is off, the key is empty. A setting named `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY` in `bot.toml` is ignored, because the control center has one place for the key.
 
 ## Check it
 

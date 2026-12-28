@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from .config import load_env_file
+from .connection import has_key
 from .engines import ClaudeEngine, Engine, EngineError, OfflineEngine
 from .evaluate import evaluate
 from .output import save
@@ -20,7 +21,7 @@ from .transcript import TranscriptError, load
 
 
 def make_engine(offline: bool) -> Engine:
-    if offline or not os.environ.get("ANTHROPIC_API_KEY"):
+    if offline or not has_key():
         return OfflineEngine()
     return ClaudeEngine(
         model=os.environ.get("MEETING_BOT_MODEL", "claude-opus-5-6"),
@@ -69,7 +70,7 @@ def print_status(found: dict, as_json: bool) -> None:
 
 
 def status(args) -> None:
-    offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+    offline = args.offline or not has_key()
     print_status(summary(args.output, "offline" if offline else "claude"), args.json)
 
 

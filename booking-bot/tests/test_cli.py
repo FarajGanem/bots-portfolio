@@ -9,6 +9,7 @@ from booking_bot import __main__ as cli
 @pytest.fixture
 def run(monkeypatch, capsys, tmp_path):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(cli, "load_env_file", lambda: None)
 
     def call(*args, typed=()):

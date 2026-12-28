@@ -32,7 +32,7 @@
 | `PUBLIC_URL` | כתובת השרת, למשל `https://phone.example.com` |
 | `DASHBOARD_PASSWORD` | סיסמה לעמוד ההודעות. שם המשתמש הוא `office` |
 | `TRANSFER_NUMBER` | הטלפון של הכונן, עם קידומת מדינה |
-| `ANTHROPIC_API_KEY` | לשיחה חופשית. בלי מפתח הבוט פועל לפי תסריט קבוע |
+| `ANTHROPIC_API_KEY` | לשיחה חופשית. אפשר גם `OPENROUTER_API_KEY`. בלי מפתח הבוט פועל לפי תסריט קבוע |
 | `NOTIFY_WEBHOOK_URL` | לא חובה: webhook של Slack שמודיע על כל הודעה |
 
 3. מריצים `phone-bot serve` ומפנים את כתובת ה-HTTPS לפורט 8030, כולל WebSockets.

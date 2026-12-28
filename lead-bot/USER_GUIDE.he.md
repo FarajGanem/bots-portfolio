@@ -7,7 +7,7 @@
 ## התאמה לחברה שלך
 
 1. **מעתיקים את `sample-data/settings.toml`** ועורכים מוצרים, מדינות, אנשי מכירות, ניקוד וספים. תחת `facts` כותבים את העובדות שמותר להזכיר בתשובה. טיוטה של Claude לא יכולה לכלול מספרים אחרים.
-2. **ממלאים את `.env`** עם `LEAD_BOT_SECRET`, `DASHBOARD_PASSWORD` ו-`ANTHROPIC_API_KEY`.
+2. **ממלאים את `.env`** עם `LEAD_BOT_SECRET`, `DASHBOARD_PASSWORD` ו-`ANTHROPIC_API_KEY`. אפשר גם מפתח של OpenRouter, בשם `OPENROUTER_API_KEY`.
 3. **מפעילים:**
 
 <div dir="ltr">

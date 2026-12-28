@@ -14,6 +14,7 @@ import threading
 from pathlib import Path
 
 from .claude import ClaudeReviewer
+from .connection import has_key
 from .diff import parse_diff
 from .evaluate import evaluate
 from .findings import SEVERITIES
@@ -39,7 +40,7 @@ def load_env_file(path: Path = Path(".env")) -> None:
 
 
 def uses_claude(args) -> bool:
-    return not args.offline and bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return not args.offline and has_key()
 
 
 def make_reviewer(args) -> ClaudeReviewer | None:

@@ -48,17 +48,19 @@ The [user guide](USER_GUIDE.md) ([עברית](USER_GUIDE.he.md)) explains how to
 
 ## Test results
 
-Results of the fixed rules on [13 small changes](sample-data/held_out.toml), written before the rules by the same author:
+Results on [13 small changes](sample-data/held_out.toml), written before the rules by the same author:
 
-| Fixed rules, without Claude | Result |
-|---|---|
-| Known problems found | 4 of 9 |
-| Clean changes left alone | 4 of 4 |
-| Wrong comments | 0 |
+| 13 small changes | Fixed rules only | With Claude |
+|---|---|---|
+| Known problems found | 4 of 9 | **9 of 9** |
+| Clean changes left alone | 4 of 4 | 4 of 4 |
+| Wrong comments | 0 | 0 |
 
-The rules miss everything that needs understanding, such as a changed permission check or a payment that is charged twice. That is Claude's part of the job. Run over all 82 Python files that were in this repository, the rules gave one comment. It points at a query built from fixed text inside the program, so it was not a real problem.
+The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. These changes are a few lines each, so expect less on large pull requests.
 
-**What has been tested, and what has not.** 82 automated tests cover diffs made by real Git, all rules, repeated reviews, forged markers and refused comments. The bot also ran live on GitHub, with the fixed rules only: on [this demo pull request](https://github.com/FarajGanem/bots-portfolio/pull/8) it commented on all four planted problems. Claude's part runs through the official SDK with simulated responses. Accuracy with the live Claude model has not been measured yet, so no figure is given here.
+The rules alone miss everything that needs understanding, such as a changed permission check or a payment that is charged twice. Claude found both. Run over all 82 Python files that were in this repository, the rules gave one comment. It points at a query built from fixed text inside the program, so it was not a real problem.
+
+**What has been tested, and what has not.** 87 automated tests cover diffs made by real Git, all rules, repeated reviews, forged markers and refused comments. The bot also ran live on GitHub, with the fixed rules only: on [this demo pull request](https://github.com/FarajGanem/bots-portfolio/pull/8) it commented on all four planted problems. Claude's part runs through the official SDK with simulated responses. The changes above ran with the live model, but not yet on a real pull request.
 
 ```bash
 pip install -e ".[dev]"

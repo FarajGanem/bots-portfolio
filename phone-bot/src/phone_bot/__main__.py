@@ -17,6 +17,7 @@ import uvicorn
 
 from .call import Call
 from .config import Settings, load_env_file
+from .connection import has_key
 from .engines import ClaudeEngine, Engine, ScriptEngine
 from .evaluate import evaluate
 from .server import create_app
@@ -28,7 +29,7 @@ NUMBER = re.compile(r"\+\d{7,15}")
 
 
 def uses_claude(args) -> bool:
-    return not args.offline and bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return not args.offline and has_key()
 
 
 def make_engine(settings: Settings, args) -> Engine:

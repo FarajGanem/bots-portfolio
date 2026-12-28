@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from collections.abc import AsyncIterator
 
 import httpx
@@ -20,6 +21,7 @@ from .prices import charges
 log = logging.getLogger(__name__)
 
 UPSTREAM = "https://api.anthropic.com"
+OPENROUTER = "https://openrouter.ai/api"
 MAX_BODY = 32_000_000
 FREE = "messages/count_tokens"
 PATHS = {"messages", FREE}
@@ -45,6 +47,17 @@ def refuse(status: int, kind: str, message: str) -> JSONResponse:
         status,
         headers={"x-should-retry": "false"},
     )
+
+
+def for_openrouter(body: dict, headers: dict[str, str]) -> bytes:
+    """The same request in OpenRouter's terms: its model name, and no `fallbacks`."""
+    if "/" not in body["model"]:
+        body["model"] = "anthropic/" + re.sub(r"(\d+)-(\d{1,2})$", r"\1.\2", body["model"])
+    body.pop("fallbacks", None)
+    betas = [b.strip() for b in headers.pop("anthropic-beta", "").split(",")]
+    if kept := [b for b in betas if b and not b.startswith("server-side-fallback")]:
+        headers["anthropic-beta"] = ",".join(kept)
+    return json.dumps(body).encode()
 
 
 class UsageReader:
@@ -101,17 +114,24 @@ def create_gateway(center: Center, client: httpx.AsyncClient, upstream: str = UP
             if len(body) > MAX_BODY:
                 return refuse(413, "request_too_large", "The request is larger than 32 MB.")
         try:
-            asked_model = str(json.loads(body)["model"])
+            asked = json.loads(body)
+            asked_model = asked["model"] = str(asked["model"])
         except (ValueError, KeyError, TypeError):
             return refuse(400, "invalid_request_error", "The request has no model.")
 
         headers = {k: v for k, v in request.headers.items() if k not in DROP_IN}
+        target, content = upstream, bytes(body)
+        if key.startswith("sk-or-"):
+            target, content = OPENROUTER, for_openrouter(asked, headers)
+            headers["authorization"] = f"Bearer {key}"
+        else:
+            headers["x-api-key"] = key
         outgoing = client.build_request(
             "POST",
-            f"{upstream}/v1/{path}",
+            f"{target}/v1/{path}",
             params=request.query_params,
-            headers={**headers, "x-api-key": key, "accept-encoding": "identity"},
-            content=bytes(body),
+            headers={**headers, "accept-encoding": "identity"},
+            content=content,
         )
         try:
             incoming = await client.send(outgoing, stream=True)

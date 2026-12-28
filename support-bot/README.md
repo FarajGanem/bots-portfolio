@@ -46,16 +46,18 @@ To use Claude, copy `.env.example` to `.env`, add your `ANTHROPIC_API_KEY` and r
 
 `support-bot eval` runs a file of questions with known answers. The 40 questions in [`held_out.jsonl`](sample-data/eval/held_out.jsonl) were not used to tune the search.
 
-| Offline mode, 40 held-out questions | Result |
-|---|---|
-| Needs a person, and was handed off | 12 of 12 |
-| Covered by the documents, answered from the right section | 9 of 28 |
-| Covered by the documents, handed off anyway | 18 of 28 |
-| Covered by the documents, answered from the wrong section | 1 of 28 |
+| 40 held-out questions | Offline mode | With Claude |
+|---|---|---|
+| Needs a person, and was handed off | 12 of 12 | 11 of 12 |
+| Covered by the documents, answered from the right section | 9 of 28 | **27 of 28** |
+| Covered by the documents, handed off anyway | 18 of 28 | 1 of 28 |
+| Covered by the documents, answered from the wrong section | 1 of 28 | 0 of 28 |
 
-Offline mode is a cautious fallback. It matches words, not meaning, so "Will someone put the bed together for me?" does not find the section called "Assembly". Understanding such questions is Claude's part of the job.
+The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. Its two misses did no harm: it asked back when the message was "asdf qwer zxcv" instead of calling a person, and it passed on "My package never showed up", which the documents do cover.
 
-**What has been tested, and what has not.** The automated tests run the Telegram side over real HTTP against a local stand-in for Telegram's API, and the Claude side through the official SDK with simulated responses. They cover the full handoff, rejected quotes and numbers, refusals, API errors and parallel customers. Accuracy with the live Claude model has not been measured yet, so no figure is given here.
+Offline mode is a cautious fallback. It matches words, not meaning, so "Will someone put the bed together for me?" does not find the section called "Assembly". Claude does.
+
+**What has been tested, and what has not.** The automated tests run the Telegram side over real HTTP against a local stand-in for Telegram's API, and the Claude side through the official SDK with simulated responses. They cover the full handoff, rejected quotes and numbers, refusals, API errors and parallel customers. The questions above ran with the live model. The bot has not yet served real customers.
 
 ```bash
 pip install -e ".[dev]"

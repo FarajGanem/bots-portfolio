@@ -116,6 +116,20 @@ def test_the_answer_arrives_and_the_cost_is_counted(center, claude, upstream):
     assert center.store.spent(NAME) == 1000 * 4 + 100 * 20
 
 
+def test_an_openrouter_key_goes_to_openrouter(center, claude, upstream):
+    center.settings.set("claude", "api_key", "sk-or-real-key")
+    betas = ["server-side-fallback-2026-07-01", "some-beta-2026-01-01"]
+    assert ask(claude, betas=betas, fallbacks="default").content[0].text == "Hello"
+    sent = upstream.requests[0]
+    assert str(sent.url).startswith("https://openrouter.ai/api/v1/messages")
+    assert sent.headers["authorization"] == "Bearer sk-or-real-key"
+    assert "x-api-key" not in sent.headers
+    assert sent.headers["anthropic-beta"] == "some-beta-2026-01-01"
+    body = json.loads(sent.content)
+    assert body["model"] == "anthropic/claude-opus-5.6" and "fallbacks" not in body
+    assert center.store.spent(NAME) == 1000 * 4 + 100 * 20
+
+
 def test_streaming(center, claude):
     with claude.messages.stream(
         model="claude-opus-5-6", max_tokens=100, messages=[{"role": "user", "content": "Hi"}]

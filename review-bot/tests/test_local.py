@@ -22,6 +22,7 @@ def repo(tmp_path):
 
 def test_local_change_includes_uncommitted_files(repo, monkeypatch, capsys):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.delenv("DATABASE_FILE", raising=False)
     (repo / "app.py").write_text("x = 1\neval(x)\n")
     monkeypatch.setattr(sys, "argv", ["review-bot", "local", "--folder", str(repo)])
