@@ -9,7 +9,9 @@ import logging
 import re
 import shutil
 import subprocess
+from contextlib import suppress
 from dataclasses import dataclass
+from decimal import InvalidOperation
 from pathlib import Path
 from typing import Literal, Protocol
 
@@ -286,7 +288,10 @@ def convert(printed: PrintedInvoice, text: str) -> Invoice:
 def not_in_text(invoice: Invoice, text: str) -> list[str]:
     """Compare the key values with the PDF's own text, to catch values the model made up."""
     compact = re.sub(r"\s", "", text).upper()
-    printed = {parse_number(n) for n in re.findall(r"\d[\d.,']*\d|\d", text)}
+    printed = set()
+    for number in re.findall(r"\d[\d.,']*\d|\d", text):
+        with suppress(InvalidOperation):  # a date such as 02.11.2026 is not an amount
+            printed.add(parse_number(number))
     missing = [
         label
         for label, value in [("invoice number", invoice.number), ("IBAN", invoice.iban)]

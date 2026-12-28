@@ -10,7 +10,8 @@ import httpx2
 import pytest
 from conftest import DATA
 
-from invoice_bot.extract import ClaudeExtractor, ExtractionError
+from invoice_bot.extract import ClaudeExtractor, ExtractionError, not_in_text
+from invoice_bot.models import Invoice
 
 PDF = DATA / "invoices" / "01-oakfield.pdf"
 PHOTO = DATA / "invoices" / "09-paperlane-photo.jpg"
@@ -131,3 +132,9 @@ def test_api_errors_are_explained(extractor, api, status, words):
     api.status = status
     with pytest.raises(ExtractionError, match=words):
         extractor.read(PDF)
+
+
+def test_dates_with_dots_in_the_pdf_are_not_amounts():
+    text = "Rechnung vom 02.11.2026, Version 1.2.3, Summe 1.190,00 EUR"
+    assert not_in_text(Invoice(total=Decimal("1190.00")), text) == []
+    assert len(not_in_text(Invoice(total=Decimal("1191.00")), text)) == 1
