@@ -61,8 +61,8 @@ Collection was tried on real sources on 27 and 28 December 2026:
 |---|---|
 | Public Telegram channel | 123 messages from 14 days, read without an account |
 | Telegram channel without a public preview | Reported as unreadable, as intended |
-| Six news feeds | All six read. Full articles opened from CISA, BleepingComputer, CoinDesk and Cointelegraph |
-| CoinDesk articles | Some refused with "too many requests". The feed summary was used instead |
+| Six news feeds | All six read. Full articles opened from CISA, BleepingComputer and Cointelegraph |
+| CoinDesk articles | Refused with "too many requests". The feed summary was used instead |
 | Hacker News search | Works, but often finds nothing for searches of three words or more |
 | GDELT news search | Worked on the first day and did not answer on the second |
 
