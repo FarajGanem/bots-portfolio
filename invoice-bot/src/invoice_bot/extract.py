@@ -282,6 +282,9 @@ def convert(printed: PrintedInvoice, text: str) -> Invoice:
     )
     if text:
         invoice.notes += not_in_text(invoice, text)
+    else:
+        # A scan has no text to compare Claude's values with, so a person does it.
+        invoice.notes.append("Read from a scan. Compare the numbers with the original.")
     return invoice
 
 
