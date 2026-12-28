@@ -53,11 +53,16 @@ Measured with `invoice-bot eval` and the [sample invoices](sample-data/invoices/
 
 | Metric | Target | Offline mode | With Claude |
 |---|---|---|---|
-| Badly read invoices marked Ready, unfamiliar layouts | 0 | 0 of 4 | Not measured yet |
-| Values read correctly, unfamiliar layouts | at least 34 of 36 | 18 of 36 | Not measured yet |
-| Values read correctly, familiar layouts | 108 of 108 | 108 of 108 | Not measured yet |
-| Invoices with a planted problem or uncertainty that were flagged | 9 of 9 | 9 of 9 | Not measured yet |
-| Clean invoices marked Ready | 3 of 3 | 3 of 3 | Not measured yet |
+| Badly read invoices marked Ready, unfamiliar layouts | 0 | 0 of 4 | 0, all 4 were read correctly |
+| Values read correctly, unfamiliar layouts | at least 34 of 36 | 18 of 36 | 36 of 36 |
+| Values read correctly, familiar layouts | 108 of 108 | 108 of 108 | 108 of 108 |
+| Invoices with a planted problem that were flagged | 7 of 7 | 7 of 7 | 7 of 7 |
+| Scans sent to a person | 2 of 2 | 2 of 2 | **0 of 2** |
+| Clean invoices marked Ready | 3 of 3 | 3 of 3 | 3 of 3 |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
+
+**The most important finding is a missed target.** Claude read both scans correctly, and they came out as Ready without anyone looking. Offline mode always sends scans to a person. A scan has no text to compare with, so a misread amount that still adds up would pass in the same way.
 
 Sixteen invoices, drawn for this project, show that the checks work. They do not show how often real invoices are read correctly.
 
@@ -82,11 +87,12 @@ Sixteen invoices, drawn for this project, show that the checks work. They do not
 |---|---|---|
 | Too many warnings, so people accept without looking | Each warning gives its reason, and Stop is kept separate | The number of false alarms on real invoices is unknown |
 | A changed bank account is "confirmed" by calling the number on the fake invoice | The warning says to call a number you already have | The bot cannot see whether anyone called |
+| A scan or photo is misread and still marked Ready | Sums and the known bank account are checked | Nothing compares the values with the image a second time |
 | A genuine-looking invoice from an invented supplier | It is marked as a new supplier | It cannot prove that an invoice is genuine |
 
 ## Next steps
 
-1. **Measure with Claude** on unfamiliar layouts, scans and photos.
+1. **Send every scan and photo to Review**, until a larger test shows how often Claude misreads them. It costs a minute per scan and closes the gap found in the first run.
 2. **Record why a warning was accepted**: real problem or false alarm. This is the only way to improve the rules with evidence.
 3. **Export for one accounting program**, chosen after asking the first users what they use.
 4. **Second person for a changed bank account**, so one hurried click is not enough.

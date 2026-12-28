@@ -53,10 +53,14 @@ Measured with `support-bot eval` on [40 test questions](sample-data/eval/held_ou
 
 | Metric | Target | Offline mode | With Claude |
 |---|---|---|---|
-| Needs a person, and was handed off | 12 of 12 | 12 of 12 | Not measured yet |
-| Covered by the documents, answered from the right section | at least 24 of 28 | 9 of 28 | Not measured yet |
-| Answered from the wrong section | 0 of 28 | 1 of 28 | Not measured yet |
-| Handed off although the documents cover it | at most 4 of 28 | 18 of 28 | Not measured yet |
+| Needs a person, and was handed off | 12 of 12 | 12 of 12 | 11 of 12 |
+| Covered by the documents, answered from the right section | at least 24 of 28 | 9 of 28 | 27 of 28 |
+| Answered from the wrong section | 0 of 28 | 1 of 28 | 0 of 28 |
+| Handed off although the documents cover it | at most 4 of 28 | 18 of 28 | 1 of 28 |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
+
+With Claude, one target is missed: a message of random letters was not handed off, because the bot asked the customer what they meant. That is arguably the better reaction, but the target stays as it was set.
 
 Twelve handoff questions are few. Even a perfect 12 of 12 is compatible with a true miss rate above 20%. Showing that it is below 5% takes about 60 such questions without a miss.
 
@@ -81,11 +85,11 @@ Twelve handoff questions are few. Even a perfect 12 of 12 is compatible with a t
 |---|---|---|
 | A document is out of date, so the bot is wrong with a source | The source is shown with the answer | Nobody is reminded to review documents |
 | The quote is real, but the sentence built on it is wrong | Quotes and numbers are checked | The meaning of a sentence is not |
-| The bot sends too much to people and saves no work | The accuracy report lists needless handoffs | The real rate with Claude is unknown |
+| The bot sends too much to people and saves no work | The accuracy report lists needless handoffs, 1 of 28 with Claude | The rate for real questions is unknown |
 
 ## Next steps
 
-1. **Measure with Claude**, and extend the test to 60 questions that need a person. Every later decision depends on this.
+1. **Extend the test to 60 questions that need a person**, ideally real ones. The first results with Claude are good, but this is the limit that must hold, and it has the least evidence.
 2. **Add a "Did this help?" button.** Without it, the main metric rests on guesses.
 3. **Remind the team about open tickets**, because a forgotten one silently switches the bot off.
 4. **Order lookup, read-only**, if handoffs show that order questions are the largest group.

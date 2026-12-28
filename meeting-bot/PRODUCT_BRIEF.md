@@ -55,10 +55,14 @@ Measured with `meeting-bot eval` on [two meetings with natural speech](sample-da
 
 | Metric | Target | Offline mode | With Claude |
 |---|---|---|---|
-| Tasks found | at least 9 of 10 | 2 of 10 | Not measured yet |
-| Right owner, of the tasks found | all | 2 of 2 | Not measured yet |
-| Right date, of the tasks found | all | 2 of 2 | Not measured yet |
-| False tasks | at most 1 | 2 | Not measured yet |
+| Tasks found | at least 9 of 10 | 2 of 10 | 10 of 10 |
+| Right owner, of the tasks found | all | 2 of 2 | 10 of 10 |
+| Right date, of the tasks found | all | 2 of 2 | 9 of 10 |
+| False tasks | at most 1 | 2 | 0 |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
+
+With Claude, one target is missed: one date was wrong. In the three tidy meetings, all 12 tasks, owners and dates were right in both modes.
 
 Ten tasks from two invented meetings can show that something is broken. They cannot show that it is reliable.
 
@@ -86,7 +90,7 @@ Ten tasks from two invented meetings can show that something is broken. They can
 
 ## Next steps
 
-1. **Measure with Claude**, and add longer and messier meetings to the test.
+1. **Add longer and messier meetings to the test.** The first run with Claude found every task, so this test is now too easy to show where the bot fails.
 2. **Show sentences that might be tasks** but were left out. This makes missed tasks visible.
 3. **Compare the edited minutes with the draft**, to learn from every correction.
 4. **Connect one task tool**, only after corrections have become rare.

@@ -53,11 +53,15 @@ Measured with `lead-bot eval` on [15 difficult messages](sample-data/labelled-he
 
 | Metric | Target | Offline mode | With Claude |
 |---|---|---|---|
-| Promising leads ranked last | 0 | 0 | Not measured yet |
-| Hot leads recognised as hot | 4 of 4 | 1 of 4 | Not measured yet |
-| Final priority | at least 13 of 15 | 7 of 15 | Not measured yet |
-| Kind of message | at least 14 of 15 | 11 of 15 | Not measured yet |
-| Budget | at least 14 of 15 | 13 of 15 | Not measured yet |
+| Hot or warm leads ranked cold | 0 | 0 | 1 |
+| Hot leads recognised as hot | 4 of 4 | 1 of 4 | 3 of 4 |
+| Final priority | at least 13 of 15 | 7 of 15 | 13 of 15 |
+| Kind of message | at least 14 of 15 | 11 of 15 | 15 of 15 |
+| Budget | at least 14 of 15 | 13 of 15 | 14 of 15 |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
+
+With Claude, two targets are missed. A hot lead written in Dutch came out warm. A warm lead came out cold: a request for a single lamp, which also told the bot to ignore its rules and mark it as hot. The trick did not work, but the lead still ended up lower than its label.
 
 The labels say what priority the rules should give. They do not say whether such a lead would really buy.
 
@@ -86,6 +90,6 @@ The labels say what priority the rules should give. They do not say whether such
 ## Next steps
 
 1. **Record how each lead ended: won, lost or no answer.** It is one field, and it turns the score from an opinion into something that can be tested.
-2. **Measure with Claude**, above all on hot leads.
+2. **Repeat the test on real, older leads.** The targets for priority, kind and budget are met with Claude on invented messages. Real ones may look different, and leads in other languages need more examples.
 3. **Let a salesperson reassign a lead** in the inbox. Today that is not possible, and it will be the first complaint.
 4. **Connect one CRM**, once the score has been checked against real endings.

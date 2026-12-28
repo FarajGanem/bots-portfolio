@@ -2,7 +2,7 @@
 
 Reviews pull requests on GitHub and comments on the exact line, only when it can show what goes wrong.
 
-- **Stage:** Working prototype. The fixed rules have run live on GitHub, the Claude part has not.
+- **Stage:** Working prototype. The fixed rules have run live on GitHub. The Claude part has been measured on test changes, but not on a real pull request.
 - **Basis of this brief:** The code, the tests and public sources. No users were interviewed, so statements about users are assumptions.
 
 ## Problem
@@ -53,9 +53,11 @@ Measured with `review-bot eval` on [13 small changes](sample-data/held_out.toml)
 
 | Metric | Target | Fixed rules | With Claude |
 |---|---|---|---|
-| Known problems found | at least 7 of 9 | 4 of 9 | Not measured yet |
-| Clean changes left alone | 4 of 4 | 4 of 4 | Not measured yet |
-| Wrong comments | 0 | 0 | Not measured yet |
+| Known problems found | at least 7 of 9 | 4 of 9 | 9 of 9 |
+| Clean changes left alone | 4 of 4 | 4 of 4 | 4 of 4 |
+| Wrong comments | 0 | 0 | 0 |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
 
 The order of these goals is deliberate: a missed problem leaves the team where it was, while a wrong comment makes things worse. The test changes are short, and real pull requests are not. Four clean changes are also too few to promise a low rate of wrong comments.
 
@@ -83,7 +85,7 @@ The order of these goals is deliberate: a missed problem leaves the team where i
 
 ## Next steps
 
-1. **Measure with Claude**, on longer and more realistic changes.
+1. **Run it with Claude on real, already merged pull requests.** All targets are met on the test changes, so these are now too easy to show where the bot fails.
 2. **Record whether each commented line was changed later.** It is the main metric, and GitHub already has the data.
 3. **Learn from dismissed comments**, by listing which rules are ignored most often.
 4. **Read files that call the changed code**, since broken callers in other files go unnoticed today.

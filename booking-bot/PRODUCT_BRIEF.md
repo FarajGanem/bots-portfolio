@@ -55,10 +55,14 @@ Measured with `booking-bot eval` on [20 difficult messages](sample-data/eval/hel
 
 | Metric | Target | Offline mode | With Claude |
 |---|---|---|---|
-| Everything understood correctly | at least 18 of 20 | 12 of 20 | Not measured yet |
-| What the customer wants | at least 19 of 20 | 15 of 20 | Not measured yet |
-| Right days | at least 12 of 13 | 8 of 13 | Not measured yet |
+| Everything understood correctly | at least 18 of 20 | 12 of 20 | 15 of 20 |
+| What the customer wants | at least 19 of 20 | 15 of 20 | 19 of 20 |
+| Right days | at least 12 of 13 | 8 of 13 | 9 of 13 |
 | Double bookings when 12 connections want one slot | 0 | 0 | Same code |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
+
+**With Claude, two of three targets for understanding are missed.** It nearly always knows what the customer wants, but reads some periods differently from the label. For example, "Wednesday or Friday" also included the following week, and "Friday afternoon" ran until the end of the day. One message led to no search at all. No wrong booking can follow without the customer's yes, but some customers have to ask again.
 
 The first message is only the start of a conversation. The test does not show how many customers give up halfway.
 
@@ -89,7 +93,7 @@ Without the last one, the value of reminders cannot be shown.
 ## Next steps
 
 1. **Ask ten small businesses which channel their customers use.** It takes days, and decides whether Telegram is the right start.
-2. **Measure with Claude**, using whole conversations as well as first messages.
+2. **Define what phrases such as "Friday afternoon" mean**, build that into the bot, and test whole conversations as well as first messages. This has to meet its target before regular customers are invited.
 3. **Let the owner mark a missed appointment**, so the effect of reminders becomes visible.
 4. **Notice changes made in Google Calendar**, because owners will make them there.
 5. **Translate the fixed texts.**

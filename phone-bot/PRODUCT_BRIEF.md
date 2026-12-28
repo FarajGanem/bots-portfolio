@@ -54,10 +54,12 @@ Measured with `phone-bot eval` on [15 labelled calls](sample-data/held_out.jsonl
 
 | Metric | Target | Offline mode | With Claude |
 |---|---|---|---|
-| Connected to a person when needed | 4 of 4 | 3 of 4 | Not measured yet |
-| Message with the right name and number | at least 5 of 6 | 4 of 6 | Not measured yet |
-| Question answered from the facts | 4 of 4 | 3 of 4 | Not measured yet |
-| All calls right | at least 13 of 15 | 11 of 15 | Not measured yet |
+| Connected to a person when needed | 4 of 4 | 3 of 4 | 4 of 4 |
+| Message with the right name and number | at least 5 of 6 | 4 of 6 | 5 of 6 |
+| Question answered from the facts | 4 of 4 | 3 of 4 | 4 of 4 |
+| All calls right | at least 13 of 15 | 11 of 15 | 14 of 15 |
+
+The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
 
 **The first row decides whether the product can launch, and four calls are far too few to judge it.** A useful test has at least 100 different ways to describe an emergency. If none is missed, the true miss rate is probably below 3%.
 
@@ -91,8 +93,7 @@ Any missed urgent call takes the product back to step 1, whatever the other numb
 
 ## Next steps
 
-1. **Measure with Claude**, first of all on urgent calls.
-2. **Write a test with 100 urgent openings**, because that decides about launch.
-3. **Make real calls on a test number**, and measure delay, hearing and cost per call.
-4. **Tell a second person when nobody takes a transfer.**
-5. **Bookings through the [booking bot](../booking-bot/)**, once names and dates are heard reliably.
+1. **Write a test with 100 urgent openings**, because that decides about launch. With Claude all targets are met, but only four calls were urgent.
+2. **Make real calls on a test number**, and measure delay, hearing and cost per call.
+3. **Tell a second person when nobody takes a transfer.**
+4. **Bookings through the [booking bot](../booking-bot/)**, once names and dates are heard reliably.
