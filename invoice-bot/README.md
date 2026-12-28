@@ -59,7 +59,7 @@ Offline mode finds values by their labels, so it depends on the layout. Two sets
 
 - The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. The first try crashed on dates such as 02.11.2026, which no simulated reply had shown. The numbers are from after the fix.
 - All 7 invoices with a planted problem were flagged in both modes, and the 3 clean PDFs came out as Ready.
-- The two scans were read correctly in both modes. Offline mode always sends scans to a person. With Claude they came out as Ready, although a scan has no text layer to check the reading against.
+- With Claude, the two scans were read correctly and came out as Ready, although a scan has no text layer to check the reading against. Offline mode always sends scans to a person.
 - Offline, none of the 4 badly read invoices came out as Ready. Missing or inconsistent values sent all of them to a person.
 - On one scan, offline OCR read a unit price of 17.25 as 1725. The line check caught it.
 
