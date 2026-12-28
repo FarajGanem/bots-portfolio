@@ -10,6 +10,8 @@ Answers customer questions on Telegram from a business's own documents, shows wh
 
 Support teams answer the same questions about shipping, returns and opening hours every day. A general chatbot can take those over, but it may also invent a refund policy. This bot is built around the second risk: an answer that cannot be traced to a document never reaches the customer.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid

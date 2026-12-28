@@ -10,6 +10,8 @@ Reads supplier invoices from PDFs, scans and photos, checks them, and writes an 
 
 Typing invoices into a spreadsheet is slow, and the expensive mistakes are easy to miss: an invoice that arrives twice, a total that does not add up, or a fraudster's bank account on an invoice that looks familiar. This bot reads the invoice and then checks it the way a careful bookkeeper would.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid

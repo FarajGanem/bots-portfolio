@@ -10,6 +10,8 @@ Answers the phone of a small business. It answers common questions, takes a mess
 
 A plumber under a sink cannot answer the phone, and many callers do not leave a voicemail. A bot that picks up can do harm too: it can promise a wrong price, note a wrong number, or keep somebody with a burst pipe talking. This one is built around those three mistakes.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid

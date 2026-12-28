@@ -10,6 +10,8 @@ Reviews a pull request on GitHub and comments on the exact line, with the situat
 
 Small mistakes slip through review because people are busy, and most review bots make that worse: a [study of AI review actions](https://arxiv.org/html/2508.18771v2) found that at most 19% of their comments led to a change in the code. The same study found that short comments on a specific place, with code, are acted on most. This bot is built around that, and prefers silence to a guess.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid

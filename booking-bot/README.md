@@ -10,6 +10,8 @@ Customers write "a haircut on Friday after 2?" and get buttons with free times. 
 
 A small business loses bookings when nobody can answer the phone, and loses time when every appointment takes five messages back and forth. A chatbot that only talks does not help, and one that writes to the calendar on its own will sooner or later book the wrong thing.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid

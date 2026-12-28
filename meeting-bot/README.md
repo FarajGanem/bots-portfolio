@@ -10,6 +10,8 @@ Turns a meeting transcript into minutes and a task list. Every task has an owner
 
 People leave a meeting with different ideas of who promised what. Automatic summaries help, but they sometimes invent a task, give it to the wrong person or turn "maybe" into a deadline. This bot shows its evidence and marks what is uncertain.
 
+The [product brief](PRODUCT_BRIEF.md) explains who it is for, what was decided and why, and how success is measured.
+
 ## How it works
 
 ```mermaid
