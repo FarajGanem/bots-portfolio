@@ -52,17 +52,19 @@ The [user guide](USER_GUIDE.md) ([עברית](USER_GUIDE.he.md)) explains how to
 
 Offline mode reads English word patterns. These are its results on [20 labelled messages](sample-data/eval/held_out.jsonl) that were written to be difficult and not used to write the patterns:
 
-| Offline mode | Correct |
-|---|---|
-| What the customer wants (book, move, cancel, a person, or a chat reply) | 15 of 20 |
-| Service | 10 of 13 |
-| Days | 8 of 13 |
-| Hours | 9 of 13 |
-| Everything right | 12 of 20 |
+| Correct | Offline mode | With Claude |
+|---|---|---|
+| What the customer wants (book, move, cancel, a person, or a chat reply) | 15 of 20 | **19 of 20** |
+| Service | 10 of 13 | 12 of 13 |
+| Days | 8 of 13 | 9 of 13 |
+| Hours | 9 of 13 | 11 of 13 |
+| Everything right | 12 of 20 | **15 of 20** |
 
-Two things changed after the first run, which had 10 of 20 right: "afternoon" was misread because of a bug, and words such as "burning" now go straight to a person. The remaining mistakes are sentences like "before my sister's wedding on the 14th". Most of them end with a person or a wrong list of times. None can end in a wrong booking without the customer confirming it.
+The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. In one of its five misses it answered "in two weeks, any day except Monday" without searching. In the other four it searched a wider or narrower range than the label, for example the whole afternoon and evening for "Friday afternoon", or without Sunday for "the week of 16 November".
 
-**What has been tested, and what has not.** 102 automated tests cover the calendar rules, double bookings, moves, reminders and restarts. Telegram and Google Calendar run over real HTTP against small local copies of their APIs. Claude's tool calls run through the official SDK with simulated responses. The bot has not yet been run with a live Claude model, a real Telegram account or a real Google Calendar, so no accuracy figure is given for Claude.
+In offline mode, two things changed after the first run, which had 10 of 20 right: "afternoon" was misread because of a bug, and words such as "burning" now go straight to a person. Its remaining mistakes are sentences like "before my sister's wedding on the 14th". Most of them end with a person or a wrong list of times. None can end in a wrong booking without the customer confirming it.
+
+**What has been tested, and what has not.** 107 automated tests cover the calendar rules, double bookings, moves, reminders and restarts. Telegram and Google Calendar run over real HTTP against small local copies of their APIs. Claude's tool calls run through the official SDK with simulated responses. The messages above ran with the live model. The bot has not yet been run with a real Telegram account or a real Google Calendar.
 
 ```bash
 pip install -e ".[dev]"

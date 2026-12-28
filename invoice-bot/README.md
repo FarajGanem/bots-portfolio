@@ -54,18 +54,20 @@ Open `output/invoices.xlsx` to see the report. To use Claude, copy `.env.example
 
 Offline mode finds values by their labels, so it depends on the layout. Two sets of samples show the difference:
 
-| Offline mode | Values read correctly |
-|---|---|
-| 12 invoices in 3 layouts the parser was written for, 2 of them scans | 108 of 108 |
-| 4 invoices in layouts it had never seen | 18 of 36 |
+| Values read correctly | Offline mode | With Claude |
+|---|---|---|
+| 12 invoices in 3 layouts the parser was written for, 2 of them scans | 108 of 108 | 108 of 108 |
+| 4 invoices in layouts it had never seen | 18 of 36 | **36 of 36** |
 
-- All 9 invoices with a planted problem or uncertainty were flagged, and the 3 clean ones came out as Ready.
-- None of the 4 badly read invoices came out as Ready. Missing or inconsistent values sent all of them to a person.
-- On one scan, OCR read a unit price of 17.25 as 1725. The line check caught it.
+- The Claude column is one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. The first try crashed on dates such as 02.11.2026, which no simulated reply had shown. The numbers are from after the fix.
+- All 7 invoices with a planted problem were flagged in both modes, and the 3 clean PDFs came out as Ready.
+- A scan has no text layer to check the reading against, so scans always go to a person, in both modes. With Claude, both were read correctly.
+- Offline, none of the 4 badly read invoices came out as Ready. Missing or inconsistent values sent all of them to a person.
+- On one scan, offline OCR read a unit price of 17.25 as 1725. The line check caught it.
 
-Reading unfamiliar layouts is what Claude is for.
+Reading unfamiliar layouts is what Claude is for. All 4 went to Review, because their suppliers are not on the list.
 
-**What has been tested, and what has not.** The automated tests cover every check, damaged files, the Excel report and the command line. The Claude side runs through the official SDK with simulated responses. Reading accuracy with the live Claude model has not been measured yet, so no figure is given here.
+**What has been tested, and what has not.** The automated tests cover every check, damaged files, the Excel report and the command line. The Claude side runs through the official SDK with simulated responses. The samples above were also read by the live model. Real supplier invoices have not been tried.
 
 ```bash
 pip install -e ".[dev]"

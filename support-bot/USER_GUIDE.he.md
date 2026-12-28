@@ -10,7 +10,7 @@
 2. **עריכת `business.toml`.** מגדירים את שם העסק, את שעות הפעילות של הצוות ואת המילים שתמיד מעבירות לנציג.
 3. **יצירת הבוט בטלגרם.** שולחים `/newbot` אל [BotFather](https://t.me/BotFather) ושומרים את הטוקן בקובץ `.env` בשם `TELEGRAM_BOT_TOKEN`.
 4. **חיבור הצוות.** פותחים קבוצה בטלגרם, מוסיפים אליה את הבוט, שולחים בה `/id` ושומרים את המספר בקובץ `.env` בשם `AGENT_CHAT_ID`.
-5. **הוספת מפתח ל-Claude API** בקובץ `.env` בשם `ANTHROPIC_API_KEY`.
+5. **הוספת מפתח ל-Claude API** בקובץ `.env` בשם `ANTHROPIC_API_KEY`. אפשר גם מפתח של OpenRouter, בשם `OPENROUTER_API_KEY`.
 6. **הפניה לקבצים** בעזרת `KNOWLEDGE_DIR` ו-`BUSINESS_FILE`, ואז מריצים `support-bot telegram`.
 
 אחרי שינוי במסמכים או בהגדרות צריך להפעיל את הבוט מחדש.

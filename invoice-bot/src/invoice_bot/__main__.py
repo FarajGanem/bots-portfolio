@@ -15,6 +15,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .config import Settings, load_env_file
+from .connection import has_key
 from .evaluate import evaluate
 from .extract import ClaudeExtractor, Extractor, OfflineExtractor
 from .ledger import Ledger
@@ -28,7 +29,7 @@ FIXABLE = [n for n in Invoice.model_fields if n not in {"lines", "notes"}]
 
 
 def make_extractor(settings: Settings, offline: bool) -> Extractor:
-    if offline or not os.environ.get("ANTHROPIC_API_KEY"):
+    if offline or not has_key():
         return OfflineExtractor(settings)
     return ClaudeExtractor(
         settings,
@@ -136,7 +137,7 @@ def print_status(found: dict, as_json: bool) -> None:
 
 
 def status(args, settings: Settings) -> None:
-    offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+    offline = args.offline or not has_key()
     mode = "offline" if offline else "claude"
     print_status(summary(args.ledger, settings, args.today, mode), args.json)
 

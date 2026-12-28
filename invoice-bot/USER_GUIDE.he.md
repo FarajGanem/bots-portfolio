@@ -8,7 +8,7 @@
 
 1. **מעתיקים את `sample-data/settings.toml`** לתיקייה משלכם ומגדירים שם חברה, תקרת אישור, שיעורי מס רגילים וסדר יום וחודש בתאריכים.
 2. **ממלאים את `suppliers.csv`** לידו, עם העמודות `name, tax_id, iban, currency`. את חשבון הבנק לוקחים מחוזה או משיחה מאומתת ולא מחשבונית, כי הבוט מתייחס לרשימה הזאת כאמת.
-3. **מוסיפים מפתח ל-Claude API** בקובץ `.env` בשם `ANTHROPIC_API_KEY`.
+3. **מוסיפים מפתח ל-Claude API** בקובץ `.env` בשם `ANTHROPIC_API_KEY`. אפשר גם מפתח של OpenRouter, בשם `OPENROUTER_API_KEY`.
 4. **מריצים:**
 
 <div dir="ltr">

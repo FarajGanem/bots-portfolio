@@ -6,7 +6,7 @@
 
 ## הכנה
 
-מוסיפים מפתח ל-Claude API בקובץ `.env` בשם `ANTHROPIC_API_KEY`. לא צריך שום דבר נוסף.
+מוסיפים מפתח ל-Claude API בקובץ `.env` בשם `ANTHROPIC_API_KEY`. אפשר גם מפתח של OpenRouter, בשם `OPENROUTER_API_KEY`. לא צריך שום דבר נוסף.
 
 ## יצירת סיכום
 

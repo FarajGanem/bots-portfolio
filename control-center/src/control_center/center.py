@@ -28,6 +28,7 @@ from .store import Settings, Store
 log = logging.getLogger(__name__)
 
 DEFAULT_BUDGET = 10.0
+KEYS = ("ANTHROPIC_API_KEY", "OPENROUTER_API_KEY")
 STATUS_TIMEOUT = 10
 STATUS_EVERY = 60
 TASK_TIMEOUT = 30 * 60
@@ -220,8 +221,11 @@ class Center:
         return self.bots[name]
 
     def api_key(self) -> str:
+        """A Claude API key, or an OpenRouter key, which starts with sk-or-."""
+        if self.offline:
+            return ""
         saved = self.settings.get("claude", "api_key")
-        return "" if self.offline else saved or os.environ.get("ANTHROPIC_API_KEY", "")
+        return saved or next(filter(None, (os.environ.get(name) for name in KEYS)), "")
 
     def uses_claude(self, name: str) -> bool:
         return bool(self.api_key()) and self.settings.get("claude-on", name, True)
@@ -271,13 +275,13 @@ class Center:
         return {**saved, **self._places(bot)}
 
     def environment(self, bot: Bot) -> dict[str, str]:
-        ours = ("ANTHROPIC_", "VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME")
+        ours = ("ANTHROPIC_", "OPENROUTER_", "VIRTUAL_ENV", "PYTHONPATH", "PYTHONHOME")
         env = {k: v for k, v in os.environ.items() if not k.startswith(ours)}
         values = self._values(bot)
         env |= {s.name: values[s.name] for s in bot.manifest.settings if values[s.name]}
         env |= {k: fill(v, values) for k, v in bot.manifest.env.items()}
         # An empty key also keeps the bot from picking one up from its own .env file.
-        env["ANTHROPIC_API_KEY"] = ""
+        env |= dict.fromkeys(KEYS, "")
         if self.uses_claude(bot.name):
             env["ANTHROPIC_API_KEY"] = self.token(bot.name)
             env["ANTHROPIC_BASE_URL"] = f"http://127.0.0.1:{self.port}/gateway"
@@ -287,7 +291,7 @@ class Center:
 
     def clean(self, text: str) -> str:
         """Hide secrets in anything that is shown or saved."""
-        hidden = {self.settings.get("claude", "api_key"), os.environ.get("ANTHROPIC_API_KEY", "")}
+        hidden = {self.settings.get("claude", "api_key"), *(os.environ.get(k, "") for k in KEYS)}
         for bot in self.bots.values():
             hidden.add(self.settings.get("tokens", bot.name))
             hidden |= {self.setting(bot, s)[0] for s in bot.manifest.settings if s.secret}

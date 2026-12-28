@@ -76,6 +76,8 @@ def charge(model: str, usage: dict) -> Charge:
     hour = min(written, count("ephemeral_1h_input_tokens", usage.get("cache_creation") or {}))
     tokens_in, tokens_out = fresh + read + written, count("output_tokens")
 
+    # OpenRouter writes claude-opus-5-6 as anthropic/claude-opus-5.6, at the same price.
+    model = model.removeprefix("anthropic/").replace(".", "-")
     price = PRICES.get(re.sub(r"-\d{8}$", "", model))
     if price is None:
         log.warning("No price for %s. It is counted at the highest listed price.", model)

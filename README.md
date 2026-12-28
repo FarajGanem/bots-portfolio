@@ -18,9 +18,23 @@ Each bot has a product brief with the problem, the users, the decisions and thei
 
 ## One place to manage them
 
-The [control center](control-center/) runs all the bots from one page. It collects everything that needs a person, restarts bots that crash, keeps the Claude API key in one place and enforces a monthly budget. [Any bot can be connected](control-center/CONNECTING.md) with a small file and a status command.
+The [control center](control-center/) runs all the bots from one page. It collects everything that needs a person, restarts bots that crash, keeps the API key in one place and enforces a monthly budget. [Any bot can be connected](control-center/CONNECTING.md) with a small file and a status command.
 
-[![Items from all bots wait in one list, and an invoice is accepted with one click](control-center/demo.gif)](control-center/)
+[![Claude turns a meeting into tasks, items from all bots wait in one list, and an invoice is accepted with one click](control-center/demo.gif)](control-center/)
+
+## Measured with Claude
+
+Each bot was run on labelled examples written to be difficult, once in its offline mode and once with Claude Opus 5.6. The examples are invented and the sets are small, so these numbers show the difference between the modes, not what to expect in your business. Each README lists the misses.
+
+| Bot | What was counted | Offline mode | With Claude |
+|---|---|---|---|
+| [Support bot](support-bot/#test-results) | Questions answered from the right section | 9 of 28 | **27 of 28** |
+| [Invoice bot](invoice-bot/#test-results) | Values read from unfamiliar layouts | 18 of 36 | **36 of 36** |
+| [Lead bot](lead-bot/#test-results) | Leads with the right priority | 7 of 15 | **13 of 15** |
+| [Meeting bot](meeting-bot/#test-results) | Tasks found in natural speech | 2 of 10 | **10 of 10** |
+| [Booking bot](booking-bot/#test-results) | Requests understood in every detail | 12 of 20 | **15 of 20** |
+| [Code review bot](review-bot/#test-results) | Planted problems found | 4 of 9 | **9 of 9** |
+| [Phone bot](phone-bot/#test-results) | Calls handled correctly | 11 of 15 | **14 of 15** |
 
 ## What they have in common
 
@@ -32,7 +46,7 @@ The [control center](control-center/) runs all the bots from one page. It collec
 
 ## Demos
 
-All demos show the offline mode with invented data.
+The control center above runs with Claude. The demos below show the offline mode. All data is invented.
 
 ### Support bot
 

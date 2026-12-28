@@ -11,6 +11,7 @@ import uuid
 from pathlib import Path
 
 from .config import Business, load_env_file
+from .connection import has_key
 from .desk import SupportDesk
 from .engines import ClaudeEngine, Engine, OfflineEngine
 from .evaluate import evaluate
@@ -24,7 +25,7 @@ def build_desk(database: Path | str, offline: bool) -> SupportDesk:
     folder = Path(os.environ.get("KNOWLEDGE_DIR", "sample-data/knowledge"))
     knowledge = KnowledgeBase.from_folder(folder, business.synonyms)
     engine: Engine
-    if offline or not os.environ.get("ANTHROPIC_API_KEY"):
+    if offline or not has_key():
         engine = OfflineEngine(knowledge)
     else:
         engine = ClaudeEngine(
@@ -120,7 +121,7 @@ def main() -> None:
     load_env_file()
     database = os.environ.get("DATABASE_FILE", "support-bot.db")
     if args.command == "status":
-        offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+        offline = args.offline or not has_key()
         print_status(summary(Path(database), "offline" if offline else "claude"), args.json)
         return
     if args.command == "close":

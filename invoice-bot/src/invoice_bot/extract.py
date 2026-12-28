@@ -9,7 +9,9 @@ import logging
 import re
 import shutil
 import subprocess
+from contextlib import suppress
 from dataclasses import dataclass
+from decimal import InvalidOperation
 from pathlib import Path
 from typing import Literal, Protocol
 
@@ -20,6 +22,7 @@ from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
 from .config import Settings
+from .connection import connect, prepare
 from .models import Invoice, Line, to_decimal
 from .text_parser import parse_invoice, parse_number
 
@@ -175,7 +178,7 @@ class ClaudeExtractor:
         effort: str = "medium",
     ):
         self.settings = settings
-        self.client = client or anthropic.Anthropic(timeout=180.0)
+        self.client = client or connect(timeout=180.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -214,12 +217,8 @@ class ClaudeExtractor:
             "output_config": {"effort": self.effort},
             "output_format": PrintedInvoice,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
         try:
-            response = self.client.beta.messages.parse(**request)
+            response = self.client.beta.messages.parse(**prepare(self.client, request))
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
             raise ExtractionError("the Claude API rejected the key") from error
         except anthropic.APIStatusError as error:
@@ -283,13 +282,19 @@ def convert(printed: PrintedInvoice, text: str) -> Invoice:
     )
     if text:
         invoice.notes += not_in_text(invoice, text)
+    else:
+        # A scan has no text to compare Claude's values with, so a person does it.
+        invoice.notes.append("Read from a scan. Compare the numbers with the original.")
     return invoice
 
 
 def not_in_text(invoice: Invoice, text: str) -> list[str]:
     """Compare the key values with the PDF's own text, to catch values the model made up."""
     compact = re.sub(r"\s", "", text).upper()
-    printed = {parse_number(n) for n in re.findall(r"\d[\d.,']*\d|\d", text)}
+    printed = set()
+    for number in re.findall(r"\d[\d.,']*\d|\d", text):
+        with suppress(InvalidOperation):  # a date such as 02.11.2026 is not an amount
+            printed.add(parse_number(number))
     missing = [
         label
         for label, value in [("invoice number", invoice.number), ("IBAN", invoice.iban)]

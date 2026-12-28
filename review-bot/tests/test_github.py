@@ -96,7 +96,8 @@ def github(monkeypatch):
 
 @pytest.fixture
 def run(monkeypatch, capsys, tmp_path):
-    for name in ("ANTHROPIC_API_KEY", "GITHUB_STEP_SUMMARY", "DATABASE_FILE"):
+    keys = ("ANTHROPIC_API_KEY", "OPENROUTER_API_KEY")
+    for name in (*keys, "GITHUB_STEP_SUMMARY", "DATABASE_FILE"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(cli, "load_env_file", lambda: None)
 

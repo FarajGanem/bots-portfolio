@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 CONTRACT = 1
 PLACEHOLDER = re.compile(r"\{([A-Za-z_][\w-]*)\}")
 FIXED = {"data", "output", "port"}
-MANAGED = {"ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"}
+MANAGED = {"ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "OPENROUTER_API_KEY"}
 
 Slug = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{0,39}$")]
 # A list inside the list is dropped as a whole when one of its values is empty.

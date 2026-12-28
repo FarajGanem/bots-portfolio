@@ -6,7 +6,7 @@
 
 1. **Copy `sample-data/settings.toml`** to your own folder and set the company name, approval limit, usual tax rates and date order.
 2. **Fill in `suppliers.csv`** next to it, with the columns `name, tax_id, iban, currency`. Take bank accounts from a contract or a confirmed phone call, not from an invoice, because the bot treats this list as the truth.
-3. **Add a Claude API key** to `.env` as `ANTHROPIC_API_KEY`.
+3. **Add a Claude API key** to `.env` as `ANTHROPIC_API_KEY`. An OpenRouter key works too, as `OPENROUTER_API_KEY`.
 4. **Run it:**
 
 ```bash

@@ -6,7 +6,7 @@
 
 ## הוספה למאגר שלך
 
-1. במאגר נכנסים ל-**Settings → Secrets and variables → Actions** ומוסיפים `ANTHROPIC_API_KEY`. בלי מפתח פועלים רק הכללים הקבועים.
+1. במאגר נכנסים ל-**Settings → Secrets and variables → Actions** ומוסיפים `ANTHROPIC_API_KEY`. בלי מפתח פועלים רק הכללים הקבועים. למפתח של OpenRouter משתמשים ב-`openrouter-api-key` במקום `anthropic-api-key`.
 2. יוצרים את הקובץ `.github/workflows/review.yml`:
 
 <div dir="ltr">

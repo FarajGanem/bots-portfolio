@@ -10,7 +10,8 @@ import httpx2
 import pytest
 from conftest import DATA
 
-from invoice_bot.extract import ClaudeExtractor, ExtractionError
+from invoice_bot.extract import ClaudeExtractor, ExtractionError, not_in_text
+from invoice_bot.models import Invoice
 
 PDF = DATA / "invoices" / "01-oakfield.pdf"
 PHOTO = DATA / "invoices" / "09-paperlane-photo.jpg"
@@ -110,7 +111,7 @@ def test_unreadable_values_become_notes(extractor, api):
     api.reply = {**REPLY, "tax": "about 20", "date": "2 Nov", "invoices_in_file": 2}
     invoice = extractor.read(PHOTO).invoice
     assert invoice.tax is None and invoice.date is None
-    assert len(invoice.notes) == 3
+    assert len(invoice.notes) == 4  # three values, and the scan itself
 
 
 @pytest.mark.parametrize("stop", ["refusal", "max_tokens", "schema_enforcement_failed"])
@@ -131,3 +132,15 @@ def test_api_errors_are_explained(extractor, api, status, words):
     api.status = status
     with pytest.raises(ExtractionError, match=words):
         extractor.read(PDF)
+
+
+def test_dates_with_dots_in_the_pdf_are_not_amounts():
+    text = "Rechnung vom 02.11.2026, Version 1.2.3, Summe 1.190,00 EUR"
+    assert not_in_text(Invoice(total=Decimal("1190.00")), text) == []
+    assert len(not_in_text(Invoice(total=Decimal("1191.00")), text)) == 1
+
+
+def test_a_scan_always_goes_to_a_person(extractor):
+    assert extractor.read(PHOTO).invoice.notes == [
+        "Read from a scan. Compare the numbers with the original."
+    ]

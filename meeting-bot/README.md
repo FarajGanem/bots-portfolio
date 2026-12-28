@@ -46,14 +46,18 @@ The files are in the `output` folder. To use Claude, copy `.env.example` to `.en
 
 Offline mode looks for sentences such as "I'll send it by Friday". Real conversations are rarely that tidy, and the numbers show it:
 
-| Offline mode | Tasks found | Right owner | Right date | False tasks |
+| Meetings | Tasks found | Right owner | Right date | False tasks |
 |---|---|---|---|---|
-| 3 tidy meetings, used to write the patterns | 12 of 12 | 12 | 12 | 0 |
-| 2 meetings with natural speech, not used before | 2 of 10 | 2 | 2 | 2 |
+| 3 tidy meetings, offline mode, which was written for them | 12 of 12 | 12 | 12 | 0 |
+| The same 3 meetings, with Claude | 12 of 12 | 12 | 12 | 0 |
+| 2 meetings with natural speech, offline mode | 2 of 10 | 2 | 2 | 2 |
+| The same 2 meetings, with Claude | **10 of 10** | 10 | 9 | 0 |
 
-In the second group people say things like "That's on me. Give me until the fifteenth." Understanding that is what Claude is for. Use offline mode to try the program, not for real minutes.
+The rows with Claude are one run with Claude Opus 5.6 on 28 December 2026, through OpenRouter. For one task it found no due date where a person had listed one.
 
-**What has been tested, and what has not.** The automated tests cover transcript formats, date calculation, quote checks, all three output files and API errors. The Claude side runs through the official SDK with simulated responses. Accuracy with the live Claude model has not been measured yet, so no figure is given here.
+In the meetings with natural speech people say things like "That's on me. Give me until the fifteenth." Understanding that is what Claude is for. Use offline mode to try the program, not for real minutes.
+
+**What has been tested, and what has not.** The automated tests cover transcript formats, date calculation, quote checks, all three output files and API errors. The Claude side runs through the official SDK with simulated responses. The meetings above ran with the live model. Transcripts of real meetings have not been tried.
 
 ```bash
 pip install -e ".[dev]"

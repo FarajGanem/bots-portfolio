@@ -16,6 +16,7 @@ import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
 from .config import Business
+from .connection import connect, prepare
 from .knowledge import KnowledgeBase, Section
 
 log = logging.getLogger(__name__)
@@ -165,7 +166,7 @@ class ClaudeEngine:
         effort: str = "medium",
     ):
         self.knowledge = knowledge
-        self.client = client or anthropic.Anthropic(timeout=60.0)
+        self.client = client or connect(timeout=60.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -196,11 +197,7 @@ class ClaudeEngine:
             "output_config": {"effort": self.effort},
             "output_format": ModelReply,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
-        return request
+        return prepare(self.client, request)
 
     def reply(self, question: str, history: Sequence[Turn] = ()) -> Draft:
         try:

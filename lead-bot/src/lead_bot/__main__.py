@@ -17,6 +17,7 @@ import uvicorn
 from pydantic import ValidationError
 
 from .config import Settings, load_env_file
+from .connection import has_key
 from .evaluate import evaluate
 from .models import LeadIn
 from .office import LeadOffice
@@ -29,7 +30,7 @@ LOCAL = {"127.0.0.1", "localhost", "::1"}
 
 
 def make_reader(settings: Settings, offline: bool) -> Reader:
-    if offline or not os.environ.get("ANTHROPIC_API_KEY"):
+    if offline or not has_key():
         return OfflineReader(settings)
     return ClaudeReader(
         settings,
@@ -111,7 +112,7 @@ def print_status(found: dict, as_json: bool) -> None:
 
 
 def status(args) -> None:
-    offline = args.offline or not os.environ.get("ANTHROPIC_API_KEY")
+    offline = args.offline or not has_key()
     print_status(summary(args.database, "offline" if offline else "claude"), args.json)
 
 

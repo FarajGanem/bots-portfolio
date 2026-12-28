@@ -11,6 +11,7 @@ from typing import Protocol
 import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
+from .connection import connect, prepare
 from .dates import find_phrase, resolve
 from .minutes import Minutes, Point, Source, Task
 from .transcript import Turn, speakers
@@ -213,7 +214,7 @@ class ClaudeEngine:
         model: str = "claude-opus-5-6",
         effort: str = "medium",
     ):
-        self.client = client or anthropic.Anthropic(timeout=300.0)
+        self.client = client or connect(timeout=300.0)
         self.model = model
         self.effort = effort
         self.name = model
@@ -236,12 +237,8 @@ class ClaudeEngine:
             "output_config": {"effort": self.effort},
             "output_format": FoundMinutes,
         }
-        if not self.model.startswith("claude-haiku"):
-            # If a safety check declines the request, let the API retry on its suggested model.
-            request["betas"] = ["server-side-fallback-2026-07-01"]
-            request["fallbacks"] = "default"
         try:
-            with self.client.beta.messages.stream(**request) as stream:
+            with self.client.beta.messages.stream(**prepare(self.client, request)) as stream:
                 response = stream.get_final_message()
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
             raise EngineError("the Claude API rejected the key") from error

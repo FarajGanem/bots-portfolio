@@ -4,7 +4,7 @@
 
 ## Add it to your repository
 
-1. In your repository, open **Settings → Secrets and variables → Actions** and add `ANTHROPIC_API_KEY`. Without it only the fixed rules run.
+1. In your repository, open **Settings → Secrets and variables → Actions** and add `ANTHROPIC_API_KEY`. Without it only the fixed rules run. For an OpenRouter key, use the input `openrouter-api-key` instead of `anthropic-api-key`.
 2. Create `.github/workflows/review.yml`:
 
 ```yaml

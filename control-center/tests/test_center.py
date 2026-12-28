@@ -253,3 +253,12 @@ def test_an_interrupted_run_is_marked(center, bot_folder, tmp_path):
     again = Center(bot_folder.parent, tmp_path / "data")
     assert again.store.run(run_id).state == "failed"
     again.close()
+
+
+def test_an_openrouter_key_from_the_environment_never_reaches_a_bot(center, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-real-key")
+    environment = center.environment(center.bots[NAME])
+    assert center.api_key() == "sk-or-real-key"
+    assert environment["ANTHROPIC_API_KEY"] == center.token(NAME)
+    assert environment["OPENROUTER_API_KEY"] == ""
+    assert center.clean("sk-or-real-key") == "[hidden]"
