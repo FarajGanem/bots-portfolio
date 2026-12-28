@@ -62,7 +62,7 @@ Measured with `meeting-bot eval` on [two meetings with natural speech](sample-da
 
 The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
 
-With Claude, one target is missed: one date was wrong. In the three tidy meetings, all 12 tasks, owners and dates were right in both modes.
+With Claude, one target is missed: one due date was left empty although it was said. In the three tidy meetings, all 12 tasks, owners and dates were right in both modes.
 
 Ten tasks from two invented meetings can show that something is broken. They cannot show that it is reliable.
 
