@@ -37,7 +37,7 @@ It fits companies without purchasing software. A company that matches invoices t
 |---|---|---|
 | Claude copies the values, and plain rules decide | The same values always get the same verdict, and "approve this invoice" hidden in a file has no effect | Every new kind of problem needs a new rule |
 | Three results: Ready, Review and Stop | A new supplier and a changed bank account should not look equally serious | The border between Review and Stop is a judgement |
-| Values are compared with the PDF's own text | It catches a number that the model made up | It does not work for scans and photos, which have no text to compare with |
+| Values are compared with the PDF's own text | It catches a number that the model made up | It does not work for scans and photos, so these always go to a person |
 | The supplier list is filled in by a person and never learned from invoices | A bot that learns bank accounts from invoices would learn the criminal's account too | Work at the start, and each real change is entered by hand |
 | Accepting an invoice covers only the warnings shown at that moment | A new problem must not hide behind an old approval | Some invoices are looked at twice |
 
@@ -57,12 +57,12 @@ Measured with `invoice-bot eval` and the [sample invoices](sample-data/invoices/
 | Values read correctly, unfamiliar layouts | at least 34 of 36 | 18 of 36 | 36 of 36 |
 | Values read correctly, familiar layouts | 108 of 108 | 108 of 108 | 108 of 108 |
 | Invoices with a planted problem that were flagged | 7 of 7 | 7 of 7 | 7 of 7 |
-| Scans sent to a person | 2 of 2 | 2 of 2 | **0 of 2** |
+| Scans sent to a person | 2 of 2 | 2 of 2 | 2 of 2 |
 | Clean invoices marked Ready | 3 of 3 | 3 of 3 | 3 of 3 |
 
-The Claude results come from one run with Claude Opus 5.6 on 28 December 2026. The test set is small and was written for this project, so read them as a first signal and not as a promise.
+The Claude results come from one accuracy run with Claude Opus 5.6 on 28 December 2026. The Ready and Review results are from a second run that day, after the change described below. The test set is small and was written for this project, so read them as a first signal and not as a promise.
 
-**The most important finding is a missed target.** Claude read both scans correctly, and they came out as Ready without anyone looking. Offline mode always sends scans to a person. A scan has no text to compare with, so a misread amount that still adds up would pass in the same way.
+**The first run changed the product.** Claude read both scans correctly, and they came out as Ready without anyone looking. A scan has no text to compare with, so a misread amount that still adds up could have passed in the same way. Now every scan or photo goes to Review, in both modes.
 
 Sixteen invoices, drawn for this project, show that the checks work. They do not show how often real invoices are read correctly.
 
@@ -87,12 +87,12 @@ Sixteen invoices, drawn for this project, show that the checks work. They do not
 |---|---|---|
 | Too many warnings, so people accept without looking | Each warning gives its reason, and Stop is kept separate | The number of false alarms on real invoices is unknown |
 | A changed bank account is "confirmed" by calling the number on the fake invoice | The warning says to call a number you already have | The bot cannot see whether anyone called |
-| A scan or photo is misread and still marked Ready | Sums and the known bank account are checked | Nothing compares the values with the image a second time |
+| A scan or photo is misread | It always goes to Review, with a note to compare the numbers | A person can still accept it without comparing |
 | A genuine-looking invoice from an invented supplier | It is marked as a new supplier | It cannot prove that an invoice is genuine |
 
 ## Next steps
 
-1. **Send every scan and photo to Review**, until a larger test shows how often Claude misreads them. It costs a minute per scan and closes the gap found in the first run.
+1. **Test many more scans and photos**, to learn how often Claude misreads them. The result shows whether every scan really needs a person.
 2. **Record why a warning was accepted**: real problem or false alarm. This is the only way to improve the rules with evidence.
 3. **Export for one accounting program**, chosen after asking the first users what they use.
 4. **Second person for a changed bank account**, so one hurried click is not enough.
